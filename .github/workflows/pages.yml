@@ -1,0 +1,49 @@
+name: Sheet
+run-name: Acceptance sheet at ${{ github.sha }}
+
+# Builds the Acceptance sheet from the exports the Denial fork's CI
+# publishes (https://recompithecus.github.io/denial/), and publishes it to
+# GitHub Pages. Daily, so the sheet follows new exports.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  DATA_BASE: https://recompithecus.github.io/denial/
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - name: Fetch the exports
+        run: tools/fetch-data.sh in "$DATA_BASE"
+      - name: Generate the page
+        run: dart sheet/generate.dart in site "$DATA_BASE"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

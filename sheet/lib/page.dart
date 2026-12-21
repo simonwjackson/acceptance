@@ -107,7 +107,13 @@ ${repo('nutus', 'App tokens, presets and Settings stills')}
 
 /// The document around [body]: the theme's custom properties, the style
 /// sheets and scripts, with a per-build stamp so no cache shows old ones.
-String _document(SheetData data, String title, String body) {
+String document(
+  SheetData data,
+  String title,
+  String body, {
+  List<String> extraCss = const [],
+  List<String> extraJs = const [],
+}) {
   final denial = obj(data.provenance['denial']);
   final stamp =
       '${denial['short'] ?? ''}-${data.provenance['generated'] ?? ''}';
@@ -126,15 +132,26 @@ String _document(SheetData data, String title, String body) {
 <link rel="stylesheet" href="sheet.css?v=${esc(stamp)}">
 <link rel="stylesheet" href="rules.css?v=${esc(stamp)}">
 <link rel="stylesheet" href="tokens.css?v=${esc(stamp)}">
+${extraCss.map((c) => '<link rel="stylesheet" href="$c?v=${esc(stamp)}">').join('\n')}
 </head>
 <body>
 $body
 <script src="sheet.js?v=${esc(stamp)}"></script>
 <script src="tokens.js?v=${esc(stamp)}"></script>
+${extraJs.map((j) => '<script src="$j?v=${esc(stamp)}"></script>').join('\n')}
 </body>
 </html>
 ''';
 }
+
+/// The Dark / Light switch, for any page's chrome.
+String appearanceSwitch() => _segmented('appearance', 'Appearance', [
+  ('dark', 'Dark'),
+  ('light', 'Light'),
+], 'dark');
+
+/// The provenance footer, for any page.
+String footer(SheetData data) => _footer(data);
 
 String _strip() =>
     '''
@@ -144,14 +161,14 @@ String _strip() =>
   </div>
 </div>''';
 
-String page(SheetData data, String toolDir) => _document(
+String page(SheetData data, String toolDir) => document(
   data,
   'Acceptance',
   '${pageHeader(data)}\n${_strip()}\n${pageMain(data, toolDir)}\n${_footer(data)}',
 );
 
 /// The token reference alone, for a quick lookup.
-String tokensPage(SheetData data) => _document(
+String tokensPage(SheetData data) => document(
   data,
   'Denial token reference',
   '${pageHeader(data, title: 'Denial token reference')}\n${_strip()}\n'

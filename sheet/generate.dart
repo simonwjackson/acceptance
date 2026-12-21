@@ -4,6 +4,7 @@
 import 'dart:io';
 
 import 'lib/data.dart';
+import 'lib/docs.dart';
 import 'lib/page.dart';
 
 void _copyDir(String from, String to) {
@@ -34,14 +35,21 @@ void main(List<String> args) {
     exit(1);
   }
   Directory(output).createSync(recursive: true);
-  File('$output/index.html').writeAsStringSync(page(data, toolDir));
+  // The documentation layout (index.html is its Introduction), and the
+  // one-page sheet beside it, where topics not yet moved still live.
+  for (final p in docsPages(data).entries) {
+    File('$output/${p.key}').writeAsStringSync(p.value);
+  }
+  File('$output/sheet.html').writeAsStringSync(page(data, toolDir));
   File('$output/tokens.html').writeAsStringSync(tokensPage(data));
   for (final asset in [
     'sheet.css',
     'rules.css',
     'tokens.css',
+    'docs.css',
     'sheet.js',
     'tokens.js',
+    'docs.js',
   ]) {
     File('$toolDir/assets/$asset').copySync('$output/$asset');
   }

@@ -5,6 +5,16 @@
 import 'data.dart';
 import 'html.dart';
 
+/// One topic's content: shown as a card on the one-page sheet, or as its
+/// own page in the documentation layout.
+typedef Topic = ({
+  String number,
+  String slug,
+  String title,
+  String said,
+  String body,
+});
+
 /// One rules card. [wide] spans the page's grid.
 String ruleCard(
   String number,

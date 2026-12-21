@@ -109,11 +109,20 @@ ${pair('$tile<span class="pglyph"></span>', 'A tile that is on keeps its tier; o
 </div>''';
 }
 
-String colourCard(Dl dl) => ruleCard(
-  '04',
-  'Colour',
-  'Cool neutrals, opaque. The accent marks only what is on.',
-  '''
+/// Colour as a card on the one-page sheet.
+String colourCard(Dl dl) {
+  final t = colourTopic(dl);
+  return ruleCard(t.number, t.title, t.said, t.body, wide: true);
+}
+
+/// Colour's content: shared by the card and the Colour page.
+Topic colourTopic(Dl dl) => (
+  number: '04',
+  slug: 'colour',
+  title: 'Colour',
+  said: 'Cool neutrals, opaque. The accent marks only what is on.',
+  body:
+      '''
 ${_swatches(dl, 'dark')}${_swatches(dl, 'light')}
 ${_matrix(dl, 'dark')}${_matrix(dl, 'light')}
 <h3>Accent</h3>
@@ -124,5 +133,4 @@ ${_presets(dl, 'dark')}${_presets(dl, 'light')}
 <p>The accent must reach ${n(dl.floor)} : 1 on tier 2, the lightest surface under it, and its knob ${n(dl.floor)} : 1 on the accent. A colour under the floor keeps its hue and moves in tone until it passes. Presets sit at one tone with chroma at most $chromaCap; a preset marked “over the cap” is stronger (${_overNames(dl)}). The accent also fills Shift’s arrow while Shift is on, and draws the focused window’s border (Denial draws it). Your accent: ${dl.accents('dark').first['chosen']}. The page’s Dark / Light switch picks which contrast table and presets show.</p>
 <p class="source">From ShellColorScheme, ShellAccentRule and Settings’ ACCENTS (chroma from denial_look). Contrast computed here from the exported hex values.</p>
 </details>''',
-  wide: true,
 );

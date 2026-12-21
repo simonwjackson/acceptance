@@ -1,0 +1,70 @@
+/* The documentation layout (modelled on vercel.com/geist): top bar, side
+   navigation, one topic per page in a content column of fixed width.
+   Under 900 wide the navigation folds behind the Menu button. Spacing is
+   the unit's steps; colours are the theme's custom properties. */
+
+.docs {
+  max-width: 1400px; margin-inline: auto; min-height: 100vh;
+  display: grid; grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: auto 1fr;
+  grid-template-areas: "top top" "nav main";
+  border-inline: 1px solid var(--tier1);
+}
+.dtop {
+  grid-area: top; position: sticky; top: 0; z-index: 3; background: var(--page);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--m);
+  min-height: 64px; padding-inline: var(--m); border-bottom: 1px solid var(--tier1);
+}
+.brand { display: flex; align-items: center; gap: var(--s); color: var(--ink); text-decoration: none; font-weight: var(--medium); font-size: var(--title); }
+.dtools { display: flex; align-items: center; gap: var(--s); }
+.dtools .segmented { background: var(--ground); }
+.menubtn {
+  display: none; height: 44px; padding-inline: var(--m); border: 0; border-radius: 22px;
+  font: inherit; color: var(--ink); background: var(--tier1); cursor: pointer;
+}
+.menubtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.dnav {
+  grid-area: nav; position: sticky; top: 64px; align-self: start;
+  max-height: calc(100vh - 64px); overflow-y: auto;
+  padding: var(--m) var(--s); border-right: 1px solid var(--tier1);
+  display: flex; flex-direction: column; gap: var(--l);
+}
+.navgroup p { padding-inline: var(--s); margin-bottom: var(--xs); color: var(--ink); font-weight: var(--medium); font-size: var(--caption); }
+.navgroup ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--xxs); }
+.navgroup a {
+  display: block; padding: var(--xs) var(--s); border-radius: var(--R-nested);
+  color: var(--ink2); text-decoration: none;
+}
+.navgroup a:hover { background: var(--hover); color: var(--ink); }
+.navgroup a[aria-current=page] { background: var(--tier1); color: var(--ink); }
+.navfoot { padding-inline: var(--s); font-size: var(--caption); }
+.navfoot a { color: var(--ink3); }
+
+.dmain { grid-area: main; min-width: 0; }
+.topic { container: cards / inline-size; max-width: 900px; padding: var(--xl) var(--l); }
+.phead { padding-bottom: var(--xl); margin-bottom: var(--xl); border-bottom: 1px solid var(--tier1); }
+.phead h1 { font-size: var(--display); line-height: var(--display-lh); font-weight: var(--medium); }
+.phead p { margin-top: var(--s); color: var(--ink2); font-size: var(--title); line-height: var(--title-lh); max-width: 60ch; }
+.topic .cbody > p { color: var(--ink2); max-width: 70ch; }
+.dmain .foot { max-width: 900px; margin: 0; padding: var(--xl) var(--l); border-top: 1px solid var(--tier1); }
+
+@media (max-width: 899px) {
+  .docs { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "main"; border-inline: 0; }
+  .menubtn { display: inline-flex; align-items: center; }
+  .dnav {
+    display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 2;
+    max-height: none; background: var(--page); border-right: 0; padding: var(--m);
+  }
+  .docs.navopen .dnav { display: flex; }
+  .topic { padding: var(--l) var(--m); }
+  .dmain .foot { padding-inline: var(--m); }
+}
+@media (max-width: 400px) {
+  .topic, .dmain .foot { padding-inline: var(--s); }
+  .brand span { display: none; }
+}
+/* The rules cards' header rule (.rc > header) must not lay out a page's. */
+.topic > .phead { display: block; }
+/* A narrow top bar keeps the mark, the switch and Menu; the name goes. */
+@media (max-width: 520px) { .brand span { display: none; } }
+@media (max-width: 899px) { .dnav { bottom: auto; height: calc(100dvh - 64px); } }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # check-chrome.sh [CSS...]: fails when page chrome sets a margin, padding or
-# gap that is not a step of the chrome scale (--c-1 ... --c-6), 0 or auto.
+# gap that is not a step of the chrome scale (--c-1 ... --c-7), 0 or auto.
 # Default: sheet/assets/docs.css, the documentation pages' chrome. Custom
 # property definitions (the scale itself) are skipped.
 set -euo pipefail
@@ -14,7 +14,7 @@ for f in "${files[@]}"; do
     line=${hit%%:*}; decl=${hit#*:}
     prop=${decl%%:*}; value=${decl#*:}
     rest=$(printf '%s' "$value" | sed -E \
-      -e 's/var\(--c-[1-6]\)//g' -e 's/calc\(//g' -e 's/[()+*\/-]//g' \
+      -e 's/var\(--c-[1-7]\)//g' -e 's/calc\(//g' -e 's/[()+*\/-]//g' \
       -e 's/\b0px\b//g' -e 's/\b0\b//g' -e 's/\bauto\b//g' -e 's/!important//g' -e 's/[[:space:];}]//g')
     if [ -n "$rest" ]; then
       echo "$f:$line: $prop:$value  (not on the chrome scale: $rest)"

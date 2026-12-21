@@ -12,14 +12,15 @@
 :root {
   --c-1: calc(var(--m) / 4);      /*  5.5  lines inside one label      */
   --c-2: calc(var(--m) / 2);      /* 11    title to intro; swatch to name */
-  --c-3: calc(var(--m) * 3 / 4);  /* 16.5  heading to its content       */
+  --c-3: calc(var(--m) * 3 / 4);  /* 16.5  picture to its words; folds  */
   --c-4: var(--m);                /* 22    items side by side           */
-  --c-5: calc(var(--m) * 2);      /* 44    rows of items; header to body */
-  --c-6: calc(var(--m) * 4);      /* 88    section to section           */
+  --c-5: calc(var(--m) * 2);      /* 44    header to body; pairs        */
+  --c-6: calc(var(--m) * 3);      /* 66    rows of items: clearly apart  */
+  --c-7: calc(var(--m) * 4);      /* 88    section to section           */
   --c-lh: 1.5;                    /* chrome text; Geist 24/16, 30/20    */
   --c-lh-small: 1.45;             /* chrome small text; Geist 20/14     */
 }
-@media (max-width: 899px) { :root { --c-6: calc(var(--m) * 2); } }
+@media (max-width: 899px) { :root { --c-7: calc(var(--m) * 2); } }
 
 .docs {
   max-width: 1400px; margin-inline: auto; min-height: 100vh;
@@ -61,28 +62,34 @@
 
 /* The content column. */
 .dmain { grid-area: main; min-width: 0; }
-.topic { container: cards / inline-size; max-width: 900px; padding: var(--c-6) var(--c-5) var(--c-5); line-height: var(--c-lh); }
+.topic { container: cards / inline-size; max-width: 900px; padding: var(--c-7) var(--c-5) var(--c-5); line-height: var(--c-lh); }
 .topic > .phead { display: block; margin: 0 0 var(--c-5); padding: 0 0 var(--c-5); border-bottom: 1px solid var(--tier1); }
 .topic > .phead h1 { margin: 0; font-size: var(--display); line-height: 1.2; font-weight: var(--medium); }
 .topic > .phead p { margin: var(--c-2) 0 0; color: var(--ink2); font-size: var(--title); line-height: var(--c-lh); max-width: 60ch; }
 .topic > .cbody { display: flex; flex-direction: column; gap: var(--c-5); }
 .topic > .cbody > p { margin: 0; color: var(--ink2); max-width: 70ch; }
 .topic > .cbody > p + p { margin-top: calc(0px - var(--c-5) + var(--c-3)); }
-.dmain .foot { max-width: 900px; margin: 0; padding: var(--c-5); border-top: 1px solid var(--tier1); gap: var(--c-1); line-height: var(--c-lh-small); }
+.dmain .foot { max-width: 900px; margin: 0; padding: var(--c-5); border-top: 1px solid var(--tier1); display: flex; flex-direction: column; gap: var(--c-4); line-height: var(--c-lh-small); }
+/* Provenance: each entry its own block, label in ink 2, value below. */
+.dmain .foot .fentry { display: flex; flex-direction: column; gap: var(--c-1); }
+.dmain .foot .fentry p { margin: 0; padding: 0; }
+.dmain .foot .fentry .k { color: var(--ink2); font-weight: var(--medium); }
+.dmain .foot .fentry .fv { color: var(--ink3); overflow-wrap: anywhere; }
+.dmain .foot .fentry .fv a { color: var(--ink2); }
 
-/* Sections inside a topic: a heading --c-6 below the last section and
-   --c-3 above its content (the cbody gap is --c-5, so subtract it). */
-.topic .cbody > h3 { margin: calc(var(--c-6) - var(--c-5)) 0 calc(var(--c-3) - var(--c-5)); font-size: var(--title); line-height: 1.3; color: var(--ink); }
+/* Sections inside a topic: a heading --c-7 below the last section and
+   --c-4 above its content (the cbody gap is --c-5, so subtract it). */
+.topic .cbody > h3 { margin: calc(var(--c-7) - var(--c-5)) 0 calc(var(--c-4) - var(--c-5)); font-size: var(--title); line-height: 1.3; color: var(--ink); }
 .topic .cbody > h3:first-child { margin-top: 0; }
-.topic .gswatches h3 { margin: 0 0 var(--c-3); font-size: var(--title); line-height: 1.3; color: var(--ink); }
-.topic .gswatches + .gswatches { margin-top: calc(var(--c-6) - var(--c-5)); }
+.topic .gswatches h3 { margin: 0 0 var(--c-4); font-size: var(--title); line-height: 1.3; color: var(--ink); }
+.topic .gswatches + .gswatches { margin-top: calc(var(--c-7) - var(--c-5)); }
 
-/* Items: rows --c-5 apart, columns --c-4; swatch to name --c-2; lines --c-1. */
-.topic .gsrow { gap: var(--c-5) var(--c-4); }
+/* Items: rows --c-6 apart (3u: well over the u/2 inside an item), columns --c-4; swatch to name --c-2; lines --c-1. */
+.topic .gsrow { gap: var(--c-6) var(--c-4); }
 .topic .gsw { gap: var(--c-1); line-height: var(--c-lh-small); }
 .topic .gsw i { margin: 0 0 calc(var(--c-2) - var(--c-1)); }
 .topic .gsw b { line-height: 1.3; }
-.topic .presets { gap: var(--c-5) var(--c-4); }
+.topic .presets { gap: var(--c-6) var(--c-4); }
 .topic .preset { gap: var(--c-1); display: flex; flex-direction: column; line-height: var(--c-lh-small); }
 .topic .preset i { margin: 0 0 calc(var(--c-2) - var(--c-1)); }
 

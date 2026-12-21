@@ -83,13 +83,19 @@ ${options.map((o) => '<label><input type="radio" name="$name" value="${esc(o.$1)
 </fieldset>''';
 
 String _footer(SheetData data) {
+  // One entry per block: its label, then its value below.
+  String entry(String label, String value) =>
+      '<div class="fentry"><p class="k">${esc(label)}</p><p class="fv">$value</p></div>';
+
   String repo(String key, String what) {
     final p = obj(data.provenance[key]);
     if (p.isEmpty) return '';
     final ref = p['tag'] ?? p['branch'];
-    return '<p><span class="k">${esc(what)}</span> '
-        '<a href="${esc(p['url'])}/tree/${esc(p['commit'])}">${esc(p['repo'])} ${esc(p['short'])}</a> '
-        '<span class="note">${esc(ref)}, ${esc(p['subject'] ?? '')}</span></p>';
+    return entry(
+      what,
+      '<a href="${esc(p['url'])}/tree/${esc(p['commit'])}">${esc(p['repo'])} ${esc(p['short'])}</a> '
+      '<span class="note">${esc(ref)}, ${esc(p['subject'] ?? '')}</span>',
+    );
   }
 
   String value(Object? v) => v is num ? n(v) : (v == '' ? 'none' : '$v');
@@ -100,8 +106,8 @@ String _footer(SheetData data) {
 <footer class="foot">
 ${repo('denial', 'Shell tokens and renders')}
 ${repo('nutus', 'App tokens, presets and Settings stills')}
-<p><span class="k">Your layer, for every theme</span> <span class="note">${esc(user)}</span></p>
-<p><span class="k">Generated</span> <span class="v">${esc(data.provenance['generated'] ?? '?')}</span> <span class="note">${esc(data.provenance['host'] ?? '')}, ${esc(data.provenance['flutter'] ?? '')}</span></p>
+${entry('Your layer, for every theme', '<span class="note">${esc(user)}</span>')}
+${entry('Generated', '<span class="v">${esc(data.provenance['generated'] ?? '?')}</span> <span class="note">${esc(data.provenance['host'] ?? '')}, ${esc(data.provenance['flutter'] ?? '')}</span>')}
 </footer>''';
 }
 

@@ -5,7 +5,7 @@ import 'rules_kit.dart';
 
 /// [folded]: the groups start closed (inside the sheet, where 1,000 open
 /// rows would bury what follows); the filter opens the groups it hits.
-String tokenSection({bool folded = false}) => ruleCard(
+Topic tokenTopic({bool folded = false}) => ruleTopic(
   '11',
   'Token reference',
   'Every exported token, read live.',

@@ -153,7 +153,7 @@ String _blue(SheetData data) {
 </div>''';
 }
 
-String rulesSection(SheetData data) {
+Topic rulesTopic(SheetData data) {
   final cards = rules.map((rule) {
     final verdicts = [SheetData.shown].map((id) {
       final s = data.shellTheme(id);
@@ -170,7 +170,7 @@ ${example == null ? '' : '<img class="example" src="${esc(data.base)}renders/$ex
     }).join();
     return '<div class="rule"><h3>${esc(rule.title)}</h3><p class="small">${esc(rule.why)}</p>$verdicts</div>';
   }).join();
-  return ruleCard(
+  return ruleTopic(
     '10',
     'Rules checked',
     'Each rule checked against the tokens.',
@@ -186,10 +186,10 @@ ${example == null ? '' : '<img class="example" src="${esc(data.base)}renders/$ex
 }
 
 /// The written comparison, and whether the document changed since.
-String compareSection(SheetData data, String toolDir) {
+Topic? compareTopic(SheetData data, String toolDir) {
   final doc = File('$toolDir/../../docs/GLASS_UI_DESIGN_SKILL.md');
   final compare = File('$toolDir/content/glass-compare.html');
-  if (!compare.existsSync()) return '';
+  if (!compare.existsSync()) return null;
   final stamp = File('$toolDir/content/glass-compare.sha256');
   final now = doc.existsSync()
       ? data.provenance['glassDocSha256'] as String?
@@ -203,7 +203,7 @@ String compareSection(SheetData data, String toolDir) {
   final ledeText = lede == null
       ? ''
       : lede.group(0)!.replaceFirst(' class="lede"', '');
-  return ruleCard(
+  return ruleTopic(
     '+',
     'Beside upstream\'s glass guide',
     'Where upstream\'s glass guide meets this language.',

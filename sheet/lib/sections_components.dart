@@ -117,14 +117,14 @@ String _stills(SheetData data) {
   }).join();
 }
 
-String componentsSection(SheetData data) {
+Topic componentsTopic(SheetData data) {
   final shellFigures = shellParts.map((p) => _figure(data, p)).join();
   final stills = _stills(data);
   final covered = data.stills.values
       .expand((v) => (obj(v)['covers'] as List? ?? const []).cast<String>())
       .toSet();
   final missing = wanted.keys.where((k) => !covered.contains(k)).toList();
-  return ruleCard(
+  return ruleTopic(
     '09',
     'Components',
     'Real widgets, drawn by their own code.',

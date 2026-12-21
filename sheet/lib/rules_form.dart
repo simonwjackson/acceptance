@@ -62,7 +62,7 @@ String _typeRow((String, String, String) s, Dl dl) {
 </div>''';
 }
 
-String typeCard(Dl dl) {
+Topic typeTopic(Dl dl) {
   int sizes(String input) =>
       {for (final s in _type) num_(dl.typeStep(input, s.$1)['size'])}.length;
   final off = offScaleWeights(dl.shell);
@@ -96,7 +96,7 @@ String typeCard(Dl dl) {
         ? 'Any other weight.'
         : 'Any other weight. Still in use: ${offWeights.join(', ')}.',
   );
-  return ruleCard(
+  return ruleTopic(
     '01',
     'Type',
     'Two weights, ${sizes('touch')} sizes on the phone, ${sizes('pointer')} on the desk.',
@@ -122,8 +122,8 @@ const _steps = [
   ('xl', '2u'),
 ];
 
-String spacingCard(Dl dl) {
-  return ruleCard(
+Topic spacingTopic(Dl dl) {
+  return ruleTopic(
     '02',
     'Spacing',
     'One unit u: ${n(dl.step('touch', 'm'))} on the phone, ${n(dl.step('pointer', 'm'))} on the desk. Bars at 2×.',
@@ -236,7 +236,7 @@ String _clearSpace(Dl dl) {
 </figure>''';
 }
 
-String radiusCard(Dl dl) {
+Topic radiusTopic(Dl dl) {
   final r = dl.radius('touch', 'base'), rp = dl.radius('pointer', 'base');
   final rn = dl.radius('touch', 'nested'), rnp = dl.radius('pointer', 'nested');
   final hl = dl.radius('touch', 'highlight'),
@@ -272,7 +272,7 @@ String radiusCard(Dl dl) {
       '<i class="nest" style="inset:${n(u)}px;border-radius:${n(rn)}px"></i>';
   final flatPic =
       '<i class="nest" style="inset:${n(u)}px;border-radius:${n(r)}px"></i>';
-  return ruleCard(
+  return ruleTopic(
     '03',
     'Radius',
     'One base R; every corner derives from it.',

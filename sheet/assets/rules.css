@@ -406,7 +406,7 @@ svg.spring .marks line { stroke: var(--tier2); } svg.spring text { fill: var(--i
    and values as one quiet mono block, u/2 below. docs.css spaces it with
    the chrome scale on the topic pages. */
 .gsw.item { gap: 0; }
-.gsw.item > :first-child:not(.lgrp) { margin-bottom: var(--s); }
+.gsw.item > :first-child:not(.lgrp) { margin-bottom: var(--m); }
 .lgrp { display: flex; flex-direction: column; }
 .lgrp b { font-weight: var(--medium); line-height: 1.3; }
 .lgrp .luse { color: var(--ink2); }

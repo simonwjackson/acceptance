@@ -32,7 +32,7 @@ const _icons = [
   'info',
 ];
 
-String iconsCard(Dl dl) {
+Topic iconsTopic(Dl dl) {
   const k = 8, s = 24 * k;
   final grid = StringBuffer();
   for (var i = 0; i <= 24; i++) {
@@ -61,7 +61,7 @@ String iconsCard(Dl dl) {
   final plate = '<span class="iplate">${glyph('wifi')}</span>';
   final bare =
       '<span class="ibare">${glyph('wifi')}<small>Wi-Fi</small></span>';
-  return ruleCard('05', 'Icons', 'One outline family on a 24 grid.', '''
+  return ruleTopic('05', 'Icons', 'One outline family on a 24 grid.', '''
 <div class="icons">$big<div class="icol srows">
 ${row('Phone', 'touch', 'Rows on the phone, ink 2')}
 ${row('Desk', 'pointer', 'Rows on the desk, ink 2')}
@@ -168,9 +168,9 @@ String _curve(String name, Json c) {
   );
 }
 
-String motionCard(Dl dl) {
+Topic motionTopic(Dl dl) {
   final sp = dl.spring, curves = dl.data.curves;
-  return ruleCard(
+  return ruleTopic(
     '06',
     'Motion',
     'Five durations, one spring. No idle motion.',
@@ -197,7 +197,7 @@ String _themeSaid(Json t) {
   ].join(', ');
 }
 
-String themesCard(Dl dl) {
+Topic themesTopic(Dl dl) {
   final rowFloor = num_(obj(obj(dl.app['space'])['rowFloor'])['touchLp']);
   final figs = [SheetData.shown].map((id) {
     final t = dl.data.shellTheme(id);
@@ -225,7 +225,7 @@ String themesCard(Dl dl) {
   }).join();
   String list(String title, List<String> items) =>
       '<div class="tlist"><h3>$title</h3><ul>${items.map((i) => '<li>${esc(i)}</li>').join()}</ul></div>';
-  return ruleCard(
+  return ruleTopic(
     '07',
     'Themes',
     'A theme decides the look; your choices hold over any theme.',
@@ -285,7 +285,7 @@ const _dont = [
   ),
 ];
 
-String dontCard() => ruleCard(
+Topic dontTopic() => ruleTopic(
   '08',
   'Do not',
   'Each drawn as upstream does it.',

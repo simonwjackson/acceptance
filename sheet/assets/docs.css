@@ -125,10 +125,10 @@
 @media (max-width: 520px) { .brand span { display: none; } }
 @media (max-width: 400px) { .topic, .dmain .foot { padding-inline: var(--c-2); } }
 
-/* A labelled item on a topic page: picture --c-2 above the name; name and
+/* A labelled item on a topic page: picture --c-4 (u) above the name; name and
    use one group; token and values a second, quiet group --c-2 below. */
 .topic .gsw.item { gap: 0; }
-.topic .gsw.item > :first-child:not(.lgrp) { margin: 0 0 var(--c-2); }
+.topic .gsw.item > :first-child:not(.lgrp) { margin: 0 0 var(--c-4); }
 .topic .lgrp { gap: 0; }
 .topic .lgrp .luse { line-height: var(--c-lh-small); }
 .topic .lmeta { margin: var(--c-2) 0 0; gap: 0; }

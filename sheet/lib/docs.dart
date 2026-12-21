@@ -1,61 +1,55 @@
 // The documentation layout (modelled on vercel.com/geist): a top bar, a
 // side navigation grouped by topic, and one topic per page in a content
 // column of fixed width. Under 900 wide the navigation folds behind a menu
-// button in the top bar. Topics not yet moved to their own page link to
-// their card on the one-page sheet (sheet.html), so every topic stays
-// reachable.
+// button in the top bar.
 import 'data.dart';
 import 'html.dart';
 import 'page.dart';
 import 'rules_colour.dart';
+import 'rules_form.dart';
 import 'rules_kit.dart';
+import 'rules_more.dart';
+import 'sections_components.dart';
+import 'sections_rules.dart';
+import 'sections_tokens.dart';
 
-typedef NavItem = ({String title, String slug, String sheetAnchor});
+typedef NavItem = ({String title, String slug});
 
 const List<(String, List<NavItem>)> nav = [
   (
     'Foundations',
     [
-      (title: 'Introduction', slug: 'index', sheetAnchor: ''),
-      (title: 'Type', slug: 'type', sheetAnchor: 'type'),
-      (title: 'Spacing', slug: 'spacing', sheetAnchor: 'spacing'),
-      (title: 'Radius', slug: 'radius', sheetAnchor: 'radius'),
-      (title: 'Colour', slug: 'colour', sheetAnchor: 'colour'),
-      (title: 'Icons', slug: 'icons', sheetAnchor: 'icons'),
-      (title: 'Motion', slug: 'motion', sheetAnchor: 'motion'),
+      (title: 'Introduction', slug: 'index'),
+      (title: 'Type', slug: 'type'),
+      (title: 'Spacing', slug: 'spacing'),
+      (title: 'Radius', slug: 'radius'),
+      (title: 'Colour', slug: 'colour'),
+      (title: 'Icons', slug: 'icons'),
+      (title: 'Motion', slug: 'motion'),
     ],
   ),
   (
     'Theme',
     [
-      (title: 'Themes', slug: 'themes', sheetAnchor: 'themes'),
-      (title: 'Do not', slug: 'do-not', sheetAnchor: 'do-not'),
-      (title: 'Rules checked', slug: 'rules', sheetAnchor: 'rules'),
-      (title: 'Glass guide', slug: 'glass', sheetAnchor: 'glass'),
+      (title: 'Themes', slug: 'themes'),
+      (title: 'Do not', slug: 'do-not'),
+      (title: 'Rules checked', slug: 'rules'),
+      (title: 'Glass guide', slug: 'glass'),
     ],
   ),
   (
     'Reference',
     [
-      (title: 'Components', slug: 'components', sheetAnchor: 'components'),
-      (title: 'Tokens', slug: 'tokens', sheetAnchor: 'token-ref'),
+      (title: 'Components', slug: 'components'),
+      (title: 'Tokens', slug: 'tokens'),
     ],
   ),
 ];
 
-/// The pages built so far, by slug. Every other topic links to the sheet.
-final Map<String, Topic Function(Dl)> topicPages = {'colour': colourTopic};
-
-String _href(NavItem i) {
-  if (i.slug == 'index') return 'index.html';
-  if (topicPages.containsKey(i.slug)) return '${i.slug}.html';
-  return 'sheet.html#${i.sheetAnchor}';
-}
-
 String _nav(String current) => nav.map((g) {
   final items = g.$2.map((i) {
     final on = i.slug == current;
-    return '<li><a href="${_href(i)}"${on ? ' aria-current="page"' : ''}>${esc(i.title)}</a></li>';
+    return '<li><a href="${i.slug}.html"${on ? ' aria-current="page"' : ''}>${esc(i.title)}</a></li>';
   }).join();
   return '<div class="navgroup"><p>${esc(g.$1)}</p><ul>$items</ul></div>';
 }).join();
@@ -72,7 +66,7 @@ String _frame(SheetData data, String current, String title, String main) =>
     <div class="dtools">${appearanceSwitch()}
       <button class="menubtn" type="button" aria-expanded="false" aria-controls="dnav">Menu</button></div>
   </header>
-  <nav class="dnav" id="dnav" aria-label="Topics">${_nav(current)}<p class="navfoot"><a href="sheet.html">Everything on one page</a></p></nav>
+  <nav class="dnav" id="dnav" aria-label="Topics">${_nav(current)}</nav>
   <main class="dmain">$main
   ${footer(data)}</main>
 </div>''',
@@ -81,8 +75,11 @@ String _frame(SheetData data, String current, String title, String main) =>
     );
 
 /// A topic's page: its title and line, then its content without a card.
-String topicPage(SheetData data, Topic t) => _frame(data, t.slug, t.title, '''
-<article class="topic rc" id="${t.slug}">
+/// [page] is the navigation's slug (the file name); the article keeps the
+/// topic's own id, which scripts look for (#token-ref).
+String topicPage(SheetData data, String page, Topic t) =>
+    _frame(data, page, t.title, '''
+<article class="topic rc" id="${t.slug}"${t.attrs}>
   <header class="phead"><h1>${esc(t.title)}</h1><p>${t.said}</p></header>
   <div class="cbody">${t.body}</div>
 </article>''');
@@ -103,11 +100,25 @@ String introPage(SheetData data) {
 }
 
 /// Every page of the layout: file name to HTML.
-Map<String, String> docsPages(SheetData data) {
+Map<String, String> docsPages(SheetData data, String toolDir) {
   final dl = Dl(data);
+  final topics = <String, Topic?>{
+    'type': typeTopic(dl),
+    'spacing': spacingTopic(dl),
+    'radius': radiusTopic(dl),
+    'colour': colourTopic(dl),
+    'icons': iconsTopic(dl),
+    'motion': motionTopic(dl),
+    'themes': themesTopic(dl),
+    'do-not': dontTopic(),
+    'rules': rulesTopic(data),
+    'glass': compareTopic(data, toolDir),
+    'components': componentsTopic(data),
+    'tokens': tokenTopic(),
+  };
   return {
     'index.html': introPage(data),
-    for (final e in topicPages.entries)
-      '${e.key}.html': topicPage(data, e.value(dl)),
+    for (final e in topics.entries)
+      if (e.value != null) '${e.key}.html': topicPage(data, e.key, e.value!),
   };
 }

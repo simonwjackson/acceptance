@@ -124,16 +124,12 @@ ${pair('$tile<span class="pglyph"></span>', 'A tile that is on keeps its tier; o
 </div>''';
 }
 
-/// Colour as a card on the one-page sheet.
-String colourCard(Dl dl) {
-  final t = colourTopic(dl);
-  return ruleCard(t.number, t.title, t.said, t.body, wide: true);
-}
-
-/// Colour's content: shared by the card and the Colour page.
+/// Colour's content, for the Colour page.
 Topic colourTopic(Dl dl) => (
   number: '04',
   slug: 'colour',
+  wide: true,
+  attrs: '',
   title: 'Colour',
   said: 'Cool neutrals, opaque. The accent marks only what is on.',
   body:

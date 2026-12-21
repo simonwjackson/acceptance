@@ -13,9 +13,40 @@ typedef Topic = ({
   String title,
   String said,
   String body,
+  bool wide,
+  String attrs,
 });
 
-/// One rules card. [wide] spans the page's grid.
+/// A topic from a card's parts. [id] is its anchor on the sheet and its
+/// page's slug; by default the title, lower case, dashed.
+Topic ruleTopic(
+  String number,
+  String title,
+  String said,
+  String body, {
+  bool wide = false,
+  String source = '',
+  String id = '',
+  String attrs = '',
+}) => (
+  number: number,
+  slug: id.isEmpty ? title.toLowerCase().replaceAll(' ', '-') : id,
+  title: title,
+  said: said,
+  body: source.isEmpty ? body : '$body\n<p class="source">$source</p>',
+  wide: wide,
+  attrs: attrs,
+);
+
+/// A topic as a card on the one-page sheet. [wide] spans the page's grid.
+String cardOf(Topic t) =>
+    '''
+<section class="card rc${t.wide ? ' wide' : ''}" id="${t.slug}" aria-labelledby="r-${t.number}"${t.attrs}>
+  <header><span class="num">${t.number}</span><div><h2 id="r-${t.number}">${esc(t.title)}</h2><p>${t.said}</p></div></header>
+  <div class="cbody">${t.body}</div>
+</section>''';
+
+/// One rules card.
 String ruleCard(
   String number,
   String title,
@@ -25,13 +56,18 @@ String ruleCard(
   String source = '',
   String id = '',
   String attrs = '',
-}) =>
-    '''
-<section class="card rc${wide ? ' wide' : ''}" id="${id.isEmpty ? title.toLowerCase().replaceAll(' ', '-') : id}" aria-labelledby="r-$number"$attrs>
-  <header><span class="num">$number</span><div><h2 id="r-$number">${esc(title)}</h2><p>$said</p></div></header>
-  <div class="cbody">$body</div>
-  ${source.isEmpty ? '' : '<p class="source">$source</p>'}
-</section>''';
+}) => cardOf(
+  ruleTopic(
+    number,
+    title,
+    said,
+    body,
+    wide: wide,
+    source: source,
+    id: id,
+    attrs: attrs,
+  ),
+);
 
 /// A Do / Avoid pair, each with a small picture (the Geist-style rule).
 String doAvoid(String doPic, String doSaid, String noPic, String noSaid) =>

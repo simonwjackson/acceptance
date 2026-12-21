@@ -2,8 +2,6 @@
 // read from the same export, so the sheet is drawn in what it documents.
 import 'data.dart';
 import 'html.dart';
-import 'page_body.dart';
-import 'sections_tokens.dart';
 
 /// CSS custom properties from the design-language theme's tokens, for
 /// [appearance].
@@ -158,25 +156,3 @@ String appearanceSwitch() => _segmented('appearance', 'Appearance', [
 
 /// The provenance footer, for any page.
 String footer(SheetData data) => _footer(data);
-
-String _strip() =>
-    '''
-<div class="strip">
-  <div class="controls">
-    ${_segmented('appearance', 'Appearance', [('dark', 'Dark'), ('light', 'Light')], 'dark')}
-  </div>
-</div>''';
-
-String page(SheetData data, String toolDir) => document(
-  data,
-  'Acceptance',
-  '${pageHeader(data)}\n${_strip()}\n${pageMain(data, toolDir)}\n${_footer(data)}',
-);
-
-/// The token reference alone, for a quick lookup.
-String tokensPage(SheetData data) => document(
-  data,
-  'Denial token reference',
-  '${pageHeader(data, title: 'Denial token reference')}\n${_strip()}\n'
-      '<main class="cards">${tokenSection()}</main>\n${_footer(data)}',
-);

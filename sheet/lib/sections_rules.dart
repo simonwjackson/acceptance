@@ -205,8 +205,8 @@ Topic? compareTopic(SheetData data, String toolDir) {
       : lede.group(0)!.replaceFirst(' class="lede"', '');
   return ruleTopic(
     '+',
-    'Beside upstream\'s glass guide',
-    'Where upstream\'s glass guide meets this language.',
+    'Glass guide',
+    'Beside upstream\'s glass guide: where it meets this language.',
     '''
 ${stale ? '<p class="stale">docs/GLASS_UI_DESIGN_SKILL.md changed after this comparison was written; read it again before trusting a row.</p>' : ''}
 $table

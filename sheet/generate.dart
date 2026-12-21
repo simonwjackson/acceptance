@@ -42,6 +42,7 @@ void main(List<String> args) {
   for (final asset in [
     'sheet.css',
     'rules.css',
+    'samples.css',
     'tokens.css',
     'docs.css',
     'sheet.js',

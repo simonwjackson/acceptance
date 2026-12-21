@@ -135,6 +135,7 @@ String document(
 </style>
 <link rel="stylesheet" href="sheet.css?v=${esc(stamp)}">
 <link rel="stylesheet" href="rules.css?v=${esc(stamp)}">
+<link rel="stylesheet" href="samples.css?v=${esc(stamp)}">
 <link rel="stylesheet" href="tokens.css?v=${esc(stamp)}">
 ${extraCss.map((c) => '<link rel="stylesheet" href="$c?v=${esc(stamp)}">').join('\n')}
 </head>

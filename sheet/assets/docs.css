@@ -10,10 +10,12 @@
    Token samples keep their true values: they are drawn, not spaced. */
 
 :root {
+  --c-0: calc(var(--m) / 8);      /*  2.75 a title to its detail line   */
   --c-1: calc(var(--m) / 4);      /*  5.5  lines inside one label      */
-  --c-2: calc(var(--m) / 2);      /* 11    title to intro; swatch to name */
+  --c-2: calc(var(--m) / 2);      /* 11    title to intro; an item's groups */
   --c-3: calc(var(--m) * 3 / 4);  /* 16.5  picture to its words; folds  */
   --c-4: var(--m);                /* 22    items side by side           */
+  --c-4h: calc(var(--m) * 3 / 2); /* 33    wide gaps inside a topic      */
   --c-5: calc(var(--m) * 2);      /* 44    header to body; pairs        */
   --c-6: calc(var(--m) * 3);      /* 66    rows of items: clearly apart  */
   --c-7: calc(var(--m) * 4);      /* 88    section to section           */

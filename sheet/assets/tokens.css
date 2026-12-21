@@ -19,7 +19,7 @@
   display: flex; gap: var(--s); align-items: baseline; cursor: pointer;
   padding: var(--s) var(--m); font-weight: var(--medium);
 }
-.tgroup .gcount, .tgroup .gdiff { color: var(--ink3); font-weight: var(--regular); font-size: var(--caption); }
+.tgroup .gcount { color: var(--ink3); font-weight: var(--regular); font-size: var(--caption); }
 .tgroup[open] > summary { border-bottom: 1px solid var(--tier2); }
 .thead, .tr {
   display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -37,7 +37,7 @@
 .t-semantic::before { background: var(--ink2); }
 .t-component::before { background: var(--ink); }
 .tv { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.tv.none, .tv.null { color: var(--ink3); }
+.tv.null { color: var(--ink3); }
 .tv.list { font-size: var(--caption); }
 .tsw {
   display: inline-block; width: 16px; height: 16px; border-radius: 4px; margin-right: var(--xs); vertical-align: -3px;

@@ -29,6 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dart-lang/setup-dart@v1
+      - name: Check the page chrome's spacing scale
+        run: tools/check-chrome.sh
       - name: Fetch the exports
         run: tools/fetch-data.sh in "$DATA_BASE"
       - name: Generate the page

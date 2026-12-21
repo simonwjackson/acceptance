@@ -1,7 +1,25 @@
 /* The documentation layout (modelled on vercel.com/geist): top bar, side
    navigation, one topic per page in a content column of fixed width.
-   Under 900 wide the navigation folds behind the Menu button. Spacing is
-   the unit's steps; colours are the theme's custom properties. */
+   Under 900 wide the navigation folds behind the Menu button.
+
+   Page chrome spacing has its own vertical scale, the --c-* steps below:
+   Geist's rhythm (measured on vercel.com/geist/colors: 12 title to intro,
+   16 heading to content, 24 between rows, 40 intro to content, ~97 header
+   to section) built from our unit u. Every margin, padding and gap in this
+   file is a --c-* step, 0 or auto; tools/check-chrome.sh fails otherwise.
+   Token samples keep their true values: they are drawn, not spaced. */
+
+:root {
+  --c-1: calc(var(--m) / 4);      /*  5.5  lines inside one label      */
+  --c-2: calc(var(--m) / 2);      /* 11    title to intro; swatch to name */
+  --c-3: calc(var(--m) * 3 / 4);  /* 16.5  heading to its content       */
+  --c-4: var(--m);                /* 22    items side by side           */
+  --c-5: calc(var(--m) * 2);      /* 44    rows of items; header to body */
+  --c-6: calc(var(--m) * 4);      /* 88    section to section           */
+  --c-lh: 1.5;                    /* chrome text; Geist 24/16, 30/20    */
+  --c-lh-small: 1.45;             /* chrome small text; Geist 20/14     */
+}
+@media (max-width: 899px) { :root { --c-6: calc(var(--m) * 2); } }
 
 .docs {
   max-width: 1400px; margin-inline: auto; min-height: 100vh;
@@ -11,60 +29,91 @@
 }
 .dtop {
   grid-area: top; position: sticky; top: 0; z-index: 3; background: var(--page);
-  display: flex; align-items: center; justify-content: space-between; gap: var(--m);
-  min-height: 64px; padding-inline: var(--m); border-bottom: 1px solid var(--tier1);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--c-4);
+  min-height: 64px; padding-inline: var(--c-4); border-bottom: 1px solid var(--tier1);
 }
-.brand { display: flex; align-items: center; gap: var(--s); color: var(--ink); text-decoration: none; font-weight: var(--medium); font-size: var(--title); }
-.dtools { display: flex; align-items: center; gap: var(--s); }
+.brand { display: flex; align-items: center; gap: var(--c-2); color: var(--ink); text-decoration: none; font-weight: var(--medium); font-size: var(--title); }
+.dtools { display: flex; align-items: center; gap: var(--c-2); }
 .dtools .segmented { background: var(--ground); }
 .menubtn {
-  display: none; height: 44px; padding-inline: var(--m); border: 0; border-radius: 22px;
+  display: none; height: 44px; padding-inline: var(--c-4); border: 0; border-radius: 22px;
   font: inherit; color: var(--ink); background: var(--tier1); cursor: pointer;
 }
 .menubtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
+/* Navigation: groups --c-5 apart, items --c-2 tall padding (Geist ~42 lp a row). */
 .dnav {
   grid-area: nav; position: sticky; top: 64px; align-self: start;
   max-height: calc(100vh - 64px); overflow-y: auto;
-  padding: var(--m) var(--s); border-right: 1px solid var(--tier1);
-  display: flex; flex-direction: column; gap: var(--l);
+  padding: var(--c-5) var(--c-2); border-right: 1px solid var(--tier1);
+  display: flex; flex-direction: column; gap: var(--c-5);
 }
-.navgroup p { padding-inline: var(--s); margin-bottom: var(--xs); color: var(--ink); font-weight: var(--medium); font-size: var(--caption); }
-.navgroup ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--xxs); }
+.navgroup p { padding: 0 var(--c-2); margin: 0 0 var(--c-2); color: var(--ink); font-weight: var(--medium); font-size: var(--caption); line-height: var(--c-lh-small); }
+.navgroup ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
 .navgroup a {
-  display: block; padding: var(--xs) var(--s); border-radius: var(--R-nested);
-  color: var(--ink2); text-decoration: none;
+  display: block; padding: var(--c-2) var(--c-2); border-radius: var(--R-nested);
+  color: var(--ink2); text-decoration: none; line-height: var(--c-lh-small);
 }
 .navgroup a:hover { background: var(--hover); color: var(--ink); }
 .navgroup a[aria-current=page] { background: var(--tier1); color: var(--ink); }
-.navfoot { padding-inline: var(--s); font-size: var(--caption); }
+.navfoot { padding: 0 var(--c-2); margin: 0; font-size: var(--caption); }
 .navfoot a { color: var(--ink3); }
 
+/* The content column. */
 .dmain { grid-area: main; min-width: 0; }
-.topic { container: cards / inline-size; max-width: 900px; padding: var(--xl) var(--l); }
-.phead { padding-bottom: var(--xl); margin-bottom: var(--xl); border-bottom: 1px solid var(--tier1); }
-.phead h1 { font-size: var(--display); line-height: var(--display-lh); font-weight: var(--medium); }
-.phead p { margin-top: var(--s); color: var(--ink2); font-size: var(--title); line-height: var(--title-lh); max-width: 60ch; }
-.topic .cbody > p { color: var(--ink2); max-width: 70ch; }
-.dmain .foot { max-width: 900px; margin: 0; padding: var(--xl) var(--l); border-top: 1px solid var(--tier1); }
+.topic { container: cards / inline-size; max-width: 900px; padding: var(--c-6) var(--c-5) var(--c-5); line-height: var(--c-lh); }
+.topic > .phead { display: block; margin: 0 0 var(--c-5); padding: 0 0 var(--c-5); border-bottom: 1px solid var(--tier1); }
+.topic > .phead h1 { margin: 0; font-size: var(--display); line-height: 1.2; font-weight: var(--medium); }
+.topic > .phead p { margin: var(--c-2) 0 0; color: var(--ink2); font-size: var(--title); line-height: var(--c-lh); max-width: 60ch; }
+.topic > .cbody { display: flex; flex-direction: column; gap: var(--c-5); }
+.topic > .cbody > p { margin: 0; color: var(--ink2); max-width: 70ch; }
+.topic > .cbody > p + p { margin-top: calc(0px - var(--c-5) + var(--c-3)); }
+.dmain .foot { max-width: 900px; margin: 0; padding: var(--c-5); border-top: 1px solid var(--tier1); gap: var(--c-1); line-height: var(--c-lh-small); }
+
+/* Sections inside a topic: a heading --c-6 below the last section and
+   --c-3 above its content (the cbody gap is --c-5, so subtract it). */
+.topic .cbody > h3 { margin: calc(var(--c-6) - var(--c-5)) 0 calc(var(--c-3) - var(--c-5)); font-size: var(--title); line-height: 1.3; color: var(--ink); }
+.topic .cbody > h3:first-child { margin-top: 0; }
+.topic .gswatches h3 { margin: 0 0 var(--c-3); font-size: var(--title); line-height: 1.3; color: var(--ink); }
+.topic .gswatches + .gswatches { margin-top: calc(var(--c-6) - var(--c-5)); }
+
+/* Items: rows --c-5 apart, columns --c-4; swatch to name --c-2; lines --c-1. */
+.topic .gsrow { gap: var(--c-5) var(--c-4); }
+.topic .gsw { gap: var(--c-1); line-height: var(--c-lh-small); }
+.topic .gsw i { margin: 0 0 calc(var(--c-2) - var(--c-1)); }
+.topic .gsw b { line-height: 1.3; }
+.topic .presets { gap: var(--c-5) var(--c-4); }
+.topic .preset { gap: var(--c-1); display: flex; flex-direction: column; line-height: var(--c-lh-small); }
+.topic .preset i { margin: 0 0 calc(var(--c-2) - var(--c-1)); }
+
+/* Tables: rows breathe like Geist's lists. */
+.topic .ratios th, .topic .ratios td { padding: var(--c-2) var(--c-4) var(--c-2) 0; line-height: var(--c-lh-small); }
+
+/* Do / Avoid: pairs --c-5 apart on a divider; picture to words --c-3. */
+.topic .dopairs { gap: var(--c-5); }
+.topic .dopair { gap: var(--c-3) var(--c-5); padding: 0 0 var(--c-5); }
+.topic .dopair:last-child { padding: 0; }
+.topic .dopair figure { gap: var(--c-3); margin: 0; }
+.topic .dopair figcaption { line-height: var(--c-lh); }
+
+/* Folds. */
+.topic .fold > summary { padding: var(--c-2) 0; }
+.topic .fold[open] > summary { margin: 0 0 var(--c-2); }
+.topic .fold p { margin: 0; line-height: var(--c-lh); }
+.topic .fold p + p { margin-top: var(--c-3); }
 
 @media (max-width: 899px) {
   .docs { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "main"; border-inline: 0; }
   .menubtn { display: inline-flex; align-items: center; }
   .dnav {
-    display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 2;
-    max-height: none; background: var(--page); border-right: 0; padding: var(--m);
+    display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: auto; z-index: 2;
+    height: calc(100dvh - 64px); max-height: none; background: var(--page); border-right: 0; padding: var(--c-5) var(--c-4);
   }
   .docs.navopen .dnav { display: flex; }
-  .topic { padding: var(--l) var(--m); }
-  .dmain .foot { padding-inline: var(--m); }
+  .topic { padding: var(--c-5) var(--c-4); }
+  .topic > .phead { margin: 0 0 var(--c-4); padding: 0 0 var(--c-4); }
+  .dmain .foot { padding: var(--c-5) var(--c-4); }
 }
-@media (max-width: 400px) {
-  .topic, .dmain .foot { padding-inline: var(--s); }
-  .brand span { display: none; }
-}
-/* The rules cards' header rule (.rc > header) must not lay out a page's. */
-.topic > .phead { display: block; }
 /* A narrow top bar keeps the mark, the switch and Menu; the name goes. */
 @media (max-width: 520px) { .brand span { display: none; } }
-@media (max-width: 899px) { .dnav { bottom: auto; height: calc(100dvh - 64px); } }
+@media (max-width: 400px) { .topic, .dmain .foot { padding-inline: var(--c-2); } }

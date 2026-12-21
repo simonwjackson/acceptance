@@ -155,8 +155,17 @@ const _curveUse = {
 
 String _curve(String name, Json c) {
   final a = num_(c['a']), b = num_(c['b']), cc = num_(c['c']), d = num_(c['d']);
-  return '<figure class="gsw bez"><svg width="72" height="72" viewBox="-0.1 -0.1 1.2 1.2"><path d="M0 1 C${n(a)} ${n(1 - b)} ${n(cc)} ${n(1 - d)} 1 0"/></svg>'
-      '<b>${name[0].toUpperCase()}${name.substring(1)}</b>${tokenPath('curves.$name')}<span>${_curveUse[name]}</span><code class="hex">${n(a)}, ${n(b)}, ${n(cc)}, ${n(d)}</code></figure>';
+  return labelledItem(
+    cls: 'bez',
+    pic:
+        '<svg width="72" height="72" viewBox="-0.1 -0.1 1.2 1.2"><path d="M0 1 C${n(a)} ${n(1 - b)} ${n(cc)} ${n(1 - d)} 1 0"/></svg>',
+    name: '${name[0].toUpperCase()}${name.substring(1)}',
+    use: _curveUse[name] ?? '',
+    meta: [
+      tokenPath(name, full: 'curves.$name'),
+      metaLine('${n(a)}, ${n(b)}, ${n(cc)}, ${n(d)}'),
+    ],
+  );
 }
 
 String motionCard(Dl dl) {
@@ -167,9 +176,8 @@ String motionCard(Dl dl) {
     'Five durations, one spring. No idle motion.',
     '''
 ${_durations(dl)}
-<div class="gsw spr">${_spring(dl)}<b>Spring</b>${tokenPath('motion.spring')}<span>Switch, segmented slab, a touch menu opening, a released edge pull; no overshoot</span>
-<code class="hex">Motion.snappy · k ${n(num_(sp['stiffness']))}, c ${n(num_(sp['damping']))}, ζ ${sp['zeta']} · 90 % at ${n(num_(sp['ms90']))} ms, 99 % at ${n(num_(sp['ms99']))} ms</code></div>
-<h3>Curves</h3>
+${labelledItem(cls: 'spr', pic: _spring(dl), name: 'Spring', use: 'Switch, segmented slab, a touch menu opening, a released edge pull; no overshoot', meta: [tokenPath('motion.spring'), metaLine('Motion.snappy · k ${n(num_(sp['stiffness']))}, c ${n(num_(sp['damping']))}, ζ ${sp['zeta']} · 90 % at ${n(num_(sp['ms90']))} ms, 99 % at ${n(num_(sp['ms99']))} ms')])}
+${prefixedHeading('Curves', 'curves')}
 <div class="gsrow bezs">${['emphasized', 'decelerate', 'accelerate', 'standard'].map((k) => _curve(k, obj(curves[k]))).join()}</div>
 <div class="dopairs">${doAvoid('<span class="mfollow"><i></i></span>', 'What the finger holds follows it 1:1, then settles on the spring.', '<span class="mloop"><i></i><i></i><i></i></span>', 'Idle motion, or effects with no state behind them.')}</div>
 <details class="fold"><summary>Reduced motion and sampling</summary>
@@ -201,9 +209,19 @@ String themesCard(Dl dl) {
       'tier2',
     ].map((k) => '<i style="background:${tiers[k]}"></i>').join();
     // Component rule 3: the theme's R, scaled from a row to the square.
-    return '<figure class="gsw thfig"><span class="tsw" style="border-radius:${n1(r * 96 / rowFloor)}px">$bands</span>'
-        '<b>${esc(themeName(id))}</b>${tokenPath('colors.dark.tiers')}<span>${esc(_themeSaid(t))}</span>'
-        '<code class="hex">${tiers['ground']} · ${tiers['tier1']} · ${tiers['tier2']} · R ${n1(r)}</code></figure>';
+    return labelledItem(
+      cls: 'thfig',
+      pic:
+          '<span class="tsw" style="border-radius:${n1(r * 96 / rowFloor)}px">$bands</span>',
+      name: esc(themeName(id)),
+      use: esc(_themeSaid(t)),
+      meta: [
+        tokenPath('colors.dark.tiers'),
+        metaLine(
+          '${tiers['ground']} · ${tiers['tier1']} · ${tiers['tier2']} · R ${n1(r)}',
+        ),
+      ],
+    );
   }).join();
   String list(String title, List<String> items) =>
       '<div class="tlist"><h3>$title</h3><ul>${items.map((i) => '<li>${esc(i)}</li>').join()}</ul></div>';

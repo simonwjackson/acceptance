@@ -400,3 +400,18 @@ svg.spring .marks line { stroke: var(--tier2); } svg.spring text { fill: var(--i
 .dont figcaption b:not(.avoidk) { font-weight: var(--medium); }
 .rc .compare tbody th { color: var(--ink); font-weight: var(--medium); }
 @container (max-width: 600px) { .rc .compare td, .rc .compare th { border-bottom: 0; } }
+
+/* A labelled item (labelledItem in rules_kit.dart), the same shape on the
+   sheet and on every page: picture; name with its use under it; then token
+   and values as one quiet mono block, u/2 below. docs.css spaces it with
+   the chrome scale on the topic pages. */
+.gsw.item { gap: 0; }
+.gsw.item > :first-child:not(.lgrp) { margin-bottom: var(--s); }
+.lgrp { display: flex; flex-direction: column; }
+.lgrp b { font-weight: var(--medium); line-height: 1.3; }
+.lgrp .luse { color: var(--ink2); }
+.lmeta { display: flex; flex-direction: column; margin-top: var(--s); }
+.lmeta code { font-family: "Adwaita Mono", "DejaVu Sans Mono", ui-monospace, monospace; font-size: 12px; line-height: 1.45; color: var(--ink3); overflow-wrap: normal; word-break: normal; }
+.lmeta code.hex { color: var(--ink3); }
+.hprefix { font-family: "Adwaita Mono", "DejaVu Sans Mono", ui-monospace, monospace; font-size: 12px; font-weight: var(--regular); color: var(--ink3); }
+.thfig .luse::first-letter { text-transform: uppercase; }

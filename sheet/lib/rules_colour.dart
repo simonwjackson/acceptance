@@ -33,12 +33,19 @@ String _swatches(Dl dl, String scheme) {
     ),
     ('Ink 3', raw['textTertiary'], '$base.raw.textTertiary', 'Details, labels'),
   ];
+  // The heading carries the shared prefix; each item shows the rest.
   final items = cells.map(
-    (c) =>
-        '<div class="gsw"><i style="background:${c.$2}"></i><b>${c.$1}</b>'
-        '<code>${c.$3.replaceAll('.', '.<wbr>')}</code><span>${esc(c.$4)}</span><code class="hex">${c.$2}</code></div>',
+    (c) => labelledItem(
+      pic: '<i style="background:${c.$2}"></i>',
+      name: c.$1,
+      use: esc(c.$4),
+      meta: [
+        tokenPath(c.$3.substring(base.length + 1), full: c.$3),
+        metaLine('${c.$2}'),
+      ],
+    ),
   );
-  return '<div class="gswatches"><h3>${scheme == 'dark' ? 'Dark' : 'Light'}</h3><div class="gsrow">${items.join()}</div></div>';
+  return '<div class="gswatches">${prefixedHeading(scheme == 'dark' ? 'Dark' : 'Light', base)}<div class="gsrow">${items.join()}</div></div>';
 }
 
 String _matrix(Dl dl, String scheme) {
@@ -82,9 +89,17 @@ String _presets(Dl dl, String scheme) {
   final cells = items.map((p) {
     final a = p.$1;
     final moved = a['moved'] == true ? ', from ${a['chosen']}' : '';
-    return '<div class="preset${_over(p.$2) ? ' strong' : ''}"><i style="background:${a['accent']}"></i>'
-        '<b>${esc(a['name'])}</b><code>${a['accent']}</code>'
-        '<small>${n1(num_(a['onTier2']))} on tier 2 · knob ${n1(num_(a['onAccentContrast']))} · chroma ${p.$2.toStringAsFixed(2)}${esc(moved)}</small></div>';
+    return labelledItem(
+      cls: 'preset${_over(p.$2) ? ' strong' : ''}',
+      pic: '<i style="background:${a['accent']}"></i>',
+      name: esc(a['name']),
+      meta: [
+        metaLine('${a['accent']}'),
+        metaLine(
+          '${n1(num_(a['onTier2']))} on tier 2 · knob ${n1(num_(a['onAccentContrast']))} · chroma ${p.$2.toStringAsFixed(2)}${esc(moved)}',
+        ),
+      ],
+    );
   }).join();
   return '<div class="presets appearance" data-appearance="$scheme">$cells</div>';
 }

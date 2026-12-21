@@ -75,13 +75,18 @@ String typeCard(Dl dl) {
   final face = dl.shell['fontFamily'] as String? ?? '';
   final reg = dl.weights['regular'], med = dl.weights['medium'];
   String weight(String name, Object? w, String token, String use) =>
-      '<div class="gsw"><span class="aa" style="font-weight:$w">Aa</span><b>$name $w</b>${tokenPath(token)}<span>${esc(use)}</span></div>';
+      labelledItem(
+        pic: '<span class="aa" style="font-weight:$w">Aa</span>',
+        name: '$name $w',
+        use: esc(use),
+        meta: [tokenPath(token)],
+      );
   final weights =
       '''
 <div class="gsrow wrow">
   ${weight('Regular', reg, 'weights.regular', 'Details, values, labels')}
   ${weight('Medium', med, 'weights.medium', 'Names you act on')}
-  <div class="gsw"><span class="aa">Aa</span><b>${esc(face.isEmpty ? 'No face named' : face)}</b>${tokenPath('fontFamily')}<span>The face; this page uses the same file</span></div>
+  ${labelledItem(pic: '<span class="aa">Aa</span>', name: esc(face.isEmpty ? 'No face named' : face), use: 'The face; this page uses the same file', meta: [tokenPath('fontFamily')])}
 </div>''';
   final rule = doAvoid(
     '<span class="pw" style="font-weight:$reg">Aa</span><span class="pw" style="font-weight:$med">Aa</span>',
@@ -124,7 +129,7 @@ String spacingCard(Dl dl) {
     'One unit u: ${n(dl.step('touch', 'm'))} on the phone, ${n(dl.step('pointer', 'm'))} on the desk. Bars at 2×.',
     '''
 <div class="srows">${_steps.map((s) => _stepRow(s, dl)).join()}</div>
-<h3>Roles</h3>
+${prefixedHeading('Roles', 'touch.space.roles')}
 <div class="gsrow rolerow">${_roles.map((r) => _roleItem(r, dl)).join()}</div>
 <h3>Rules</h3>
 <div class="dopairs">${_spacingRules(dl)}</div>
@@ -159,9 +164,16 @@ const _roles = [
   ('panelPad', 'A floating panel\'s top and bottom'),
 ];
 
-String _roleItem((String, String) r, Dl dl) =>
-    '<div class="gsw"><b>${r.$1}</b>${tokenPath('touch.space.roles.${r.$1}')}'
-    '<span>${esc(r.$2)}</span><code class="hex">${n(dl.role('touch', r.$1))} · desk ${n(dl.role('pointer', r.$1))}</code></div>';
+// The heading carries the prefix (touch.space.roles); the name is the key.
+String _roleItem((String, String) r, Dl dl) => labelledItem(
+  name: '<span title="touch.space.roles.${r.$1}">${r.$1}</span>',
+  use: esc(r.$2),
+  meta: [
+    metaLine(
+      '${n(dl.role('touch', r.$1))} · desk ${n(dl.role('pointer', r.$1))}',
+    ),
+  ],
+);
 
 /// The five spacing rules as Do / Avoid pairs with small schematic pictures.
 String _spacingRules(Dl dl) {
@@ -242,10 +254,19 @@ String radiusCard(Dl dl) {
     String said,
     String value, [
     String inner = '',
-  ]) =>
-      '<figure class="gsw rshape"><div class="sbox"><div class="shape" style="width:${n(w)}px;height:${n(h)}px;border-radius:${n(rad)}px">$inner</div></div>'
-      '<b>$name</b>${token.isEmpty ? '<code class="tok">no token: a rule</code>' : tokenPath(token)}'
-      '<span>${esc(said)}</span><code class="hex">$value</code></figure>';
+  ]) => labelledItem(
+    cls: 'rshape',
+    pic:
+        '<div class="sbox"><div class="shape" style="width:${n(w)}px;height:${n(h)}px;border-radius:${n(rad)}px">$inner</div></div>',
+    name: name,
+    use: esc(said),
+    meta: [
+      token.isEmpty
+          ? '<code class="tok">no token: a rule</code>'
+          : tokenPath(token),
+      metaLine(value),
+    ],
+  );
   final share = n(num_(raw['nestedShare']));
   final nestPic =
       '<i class="nest" style="inset:${n(u)}px;border-radius:${n(rn)}px"></i>';

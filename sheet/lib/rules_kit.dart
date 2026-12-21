@@ -41,9 +41,32 @@ String doAvoid(String doPic, String doSaid, String noPic, String noSaid) =>
   <figure class="avoid"><div class="pic">$noPic</div><figcaption><b>Avoid</b> $noSaid</figcaption></figure>
 </div>''';
 
-/// A token path that may break at its dots.
-String tokenPath(String path) =>
-    '<code class="tok">${esc(path).replaceAll('.', '.<wbr>')}</code>';
+/// A token path that may break at its dots, and only there. [full], when
+/// the path shown is shortened (its prefix sits in the section heading),
+/// is the whole path, kept in the tooltip.
+String tokenPath(String path, {String full = ''}) =>
+    '<code class="tok"${full.isEmpty ? '' : ' title="${esc(full)}"'}>${esc(path).replaceAll('.', '.<wbr>')}</code>';
+
+/// One labelled item, the same shape everywhere: an optional picture, then
+/// group 1 (the name, its use directly under it), then group 2 (token and
+/// values as one quiet mono block). [meta] is already-built HTML lines.
+String labelledItem({
+  String pic = '',
+  required String name,
+  String use = '',
+  List<String> meta = const [],
+  String cls = '',
+}) =>
+    '<div class="gsw item${cls.isEmpty ? '' : ' $cls'}">$pic'
+    '<div class="lgrp"><b>$name</b>${use.isEmpty ? '' : '<span class="luse">$use</span>'}</div>'
+    '${meta.isEmpty ? '' : '<div class="lmeta">${meta.join()}</div>'}</div>';
+
+/// A mono value line inside an item's meta block.
+String metaLine(String html) => '<code class="hex">$html</code>';
+
+/// A section heading with the shared token prefix of its items.
+String prefixedHeading(String title, String prefix) =>
+    '<h3>${esc(title)}<code class="hprefix"> · ${esc(prefix)}</code></h3>';
 
 /// A value the exports do not carry: the spec's number, marked so.
 String unexported(String value) =>

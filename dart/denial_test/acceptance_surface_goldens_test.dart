@@ -3,7 +3,7 @@
 // test of this package on its own: tools/denial-goldens.sh copies it, with
 // goldens/, into a recompithecus/denial checkout and runs it there. Test
 // font, so the goldens are the same on every host. Every scene is dark; the
-// lock's scenes are drawn light as well, since its face stays white there.
+// lock's, home's and the open folder's are drawn light as well.
 //
 // To redraw after a deliberate change: tools/denial-goldens.sh DENIAL --update
 import 'package:acceptance/acceptance.dart';
@@ -16,7 +16,7 @@ void main() {
   for (final scene in surfaceScenes) {
     final modes = [
       ('', ShellColorScheme.dark),
-      if (scene.name.startsWith('lock')) ('-light', ShellColorScheme.light),
+      if (_drawnLight(scene.name)) ('-light', ShellColorScheme.light),
     ];
     for (final (mode, colors) in modes) {
       for (final (side, size) in [
@@ -42,3 +42,8 @@ void main() {
     }
   }
 }
+
+/// The lock's face and home's names stay white on a light theme, and an
+/// open folder's panel turns light: these scenes are drawn light as well.
+bool _drawnLight(String scene) =>
+    scene.startsWith('lock') || scene == 'home' || scene == 'folder';

@@ -2,6 +2,7 @@
 // accent #d0bcff, roundness 1.2.
 import 'package:acceptance/acceptance.dart';
 import 'package:denial_flutter_sdk/shell_theme.dart';
+import 'package:denial_flutter_sdk/tokens.dart';
 import 'package:flutter/painting.dart';
 import 'package:test/test.dart';
 
@@ -101,5 +102,25 @@ void main() {
     expect(recents.cardLabel, isNull);
     expect(recents.cardFitsRoom, isTrue);
     expect(recents.sampleBlend, Duration.zero);
+  });
+
+  test('home names and the open folder follow direction A', () {
+    final home = acceptanceTokens.home;
+    expect(home.label.fontWeight, FontWeight.w400);
+    expect(home.label.height, 1.3);
+    expect(home.label.fontSize, isNull, reason: 'the size is the user\'s');
+    expect(home.labelShadowBlur, 8);
+    final folder = home.folder;
+    expect(
+      [folder.margin, folder.padding, folder.gap, folder.titleHeight],
+      [22, 22, 11, 66],
+    );
+    expect(folder.radius, ShellRadii.chip);
+    expect(folder.fill, ShellFolderFill.panel);
+    expect(folder.edge, isTrue);
+    expect(folder.title.fontSize, 20);
+    expect(folder.title.fontWeight, FontWeight.w500);
+    expect(folder.label?.fontSize, 14);
+    expect(folder.label?.fontWeight, FontWeight.w400);
   });
 }

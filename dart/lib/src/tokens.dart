@@ -118,10 +118,47 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
       outline: false,
     ),
   ),
+  // Home, direction A "Denial's shapes" of the home mock-up as Simon picked
+  // it (22 Dec 2026): Denial's grid, icons and layout, only values change.
+  // Names under icons in the regular weight at the body's line height; the
+  // size stays the user's. They stay white with their own shadow (blur 8)
+  // over home's flat scrim, on every theme, with no scrim of the lock's
+  // kind. Not in A, a proposal only: a stronger shadow (alpha 0.65) if names
+  // fail on a bright wallpaper.
+  //
   // The drawer's denser grid (Simon, mock-up direction D): icons 60 in
   // columns at most 88 wide, half a unit apart, at least five; names in the
   // caption step. The search field and its text stay Denial's.
   home: ShellHomeTokens(
+    label: TextStyle(
+      height: 1.3,
+      fontWeight: FontWeight.w400,
+      letterSpacing: 0,
+    ),
+    // An open folder floats: the theme's opaque panel with its hairline and
+    // R corners, a unit to the screen's sides, apps half a unit apart, the
+    // name in the title step in a band of three units, names inside in the
+    // caption step in the panel's ink.
+    folder: ShellFolderTokens(
+      margin: 22,
+      gap: 11,
+      titleHeight: 66,
+      radius: ShellRadii.chip,
+      title: TextStyle(
+        fontSize: 20,
+        height: 1.25,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0,
+      ),
+      fill: ShellFolderFill.panel,
+      edge: true,
+      label: TextStyle(
+        fontSize: 14,
+        height: 1.3,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0,
+      ),
+    ),
     drawer: ShellDrawerTokens(
       icon: 60,
       tileMaxWidth: 88,

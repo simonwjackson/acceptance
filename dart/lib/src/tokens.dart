@@ -94,7 +94,8 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
   // takes the left half and the cards the right. The face and its status
   // row stay white on every theme, with black behind them (the theme's
   // scrim, 28 %) fading out by the cards. The cards are the shade's
-  // (notifications, below), a group showing its newest row only.
+  // (notifications, below), a group showing its newest row only, and every
+  // app shows (Simon, 22 Dec 2026), the list scrolling past the fade.
   lock: ShellLockTokens(
     glyphPlacement: ShellLockGlyphPlacement.statusRow,
     glyph: 22,
@@ -110,6 +111,7 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
     statusInFaceInk: true,
     notesOverrun: 88,
     notesFade: 44,
+    notesGroups: null,
   ),
   // Notifications, "B grouped" of the notifications mock-up as Simon picked
   // it (22 Dec 2026), in the shade, the banner and on the lock screen alike:
@@ -145,10 +147,6 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
     actionSpacing: 22,
     actionFontSize: 16,
     actionWeight: FontWeight.w500,
-    dismissButton: true,
-    dismissExtent: 44,
-    dismissIcon: 18,
-    dismissInset: 11,
     outline: false,
     fill: ShellNotificationFill.tier1,
     bannerFill: ShellNotificationFill.panel,
@@ -167,6 +165,19 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
     groupRowSpacing: 16.5,
     groupRows: 3,
     lockGroupRows: 1,
+  ),
+  // Clearing without a cross, direction 1 "A word in it" of the closing
+  // mock-up as Simon picked it (22 Dec 2026): "Clear" the last of a card's
+  // word actions (or on a line of its own), "Clear all" on a group's head,
+  // "Hide" on a banner, "Done" on a dialog where the cross was. 16/500 in the
+  // second ink, a step quieter than the actions, on a 44 target.
+  closing: ShellClosingTokens(
+    words: true,
+    fontSize: 16,
+    weight: FontWeight.w500,
+    secondaryInk: true,
+    minExtent: 44,
+    headGap: 22,
   ),
   // Home, direction A "Denial's shapes" of the home mock-up as Simon picked
   // it (22 Dec 2026): Denial's grid, icons and layout, only values change.

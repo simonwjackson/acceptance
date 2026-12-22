@@ -52,7 +52,6 @@ void main(List<String> args) {
   ]) {
     File('$toolDir/assets/$asset').copySync('$output/$asset');
   }
-  File('$toolDir/assets/denial-mark.svg').copySync('$output/denial-mark.svg');
   if (base.isNotEmpty) {
     stdout.writeln('wrote $output/index.html, data from $base');
     return;

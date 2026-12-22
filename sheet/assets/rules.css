@@ -150,8 +150,6 @@ html[data-appearance=dark] .rc .appearance[data-appearance=light], html[data-app
 /* Pictures: a group (tier 2) with a line of content (ink 3) inside. */
 @container cards (max-width: 600px) { .srow { grid-template-columns: minmax(0, 1fr); gap: var(--c-1); } }
 
-/* Narrow page: the mark sits above the title, so the title and intro use
-   the full width instead of indenting beside it. */
 
 /* 03 Radius: shapes as labelled items; the rule's picture is the drawing
    at half size. */

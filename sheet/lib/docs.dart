@@ -69,7 +69,7 @@ String _frame(
   '''
 <div class="docs">
   <header class="dtop">
-    <a class="brand" href="index.html"><img src="denial-mark.svg" alt="" width="28" height="28"><span>Acceptance</span></a>
+    <a class="brand" href="index.html" aria-label="Acceptance"><span class="wm">Acceptance</span><span class="wm-short" aria-hidden="true">A</span></a>
     <div class="dtools">${appearanceSwitch()}
       <button class="menubtn" type="button" aria-expanded="false" aria-controls="dnav">Menu</button></div>
   </header>

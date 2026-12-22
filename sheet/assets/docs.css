@@ -120,8 +120,11 @@
   .topic > .phead { margin: 0 0 var(--c-4); padding: 0 0 var(--c-4); }
   .dmain .foot { padding: var(--c-5) var(--c-4); }
 }
-/* A narrow top bar keeps the mark, the switch and Menu; the name goes. */
-@media (max-width: 520px) { .brand span { display: none; } }
+
+/* A wordmark, no logo: Denial's trademark policy keeps its mark off themes.
+   A narrow top bar shows "A" in its place, beside the switch and Menu. */
+.brand .wm-short { display: none; }
+@media (max-width: 520px) { .brand .wm { display: none; } .brand .wm-short { display: inline; } }
 @media (max-width: 400px) { .topic, .dmain .foot { padding-inline: var(--c-2); } }
 
 /* A labelled item on a topic page: picture --c-4 (u) above the name; name and

@@ -86,6 +86,37 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
     ),
   ),
   accent: ShellAccentRule(contrast: 4.5),
+  // The lock screen, direction A "Centred" of the lock mock-up as Simon
+  // picked it (22 Dec 2026): the lock glyph in the status row, the date two
+  // big steps down and a half step over the time's digits, the time at the
+  // size Denial gives it upright, the cards a big step under the time and a
+  // half step apart, fading out past 70 % of the height. Turned, the clock
+  // takes the left half and the cards the right. The face stays white on
+  // every theme, with black behind it (the theme's scrim, 28 %) fading out
+  // by the cards. The cards' padding, gaps and missing hairline are the
+  // lock's own: the shade's cards wait for the notifications screen.
+  lock: ShellLockTokens(
+    glyphPlacement: ShellLockGlyphPlacement.statusRow,
+    glyph: 22,
+    centredFace: ShellLockCentredFace(
+      dateTop: 176,
+      dateGap: 11,
+      notesGap: 66,
+      margin: 44,
+      turnedNotesTop: 22,
+    ),
+    dateFromRole: true,
+    faceScrim: 0.28,
+    notesOverrun: 88,
+    notesFade: 44,
+    cards: ShellNotificationTokens(
+      horizontalMargin: 22,
+      rowSpacing: 11,
+      horizontalContentInset: 22,
+      verticalContentInset: 22,
+      outline: false,
+    ),
+  ),
   // The drawer's denser grid (Simon, mock-up direction D): icons 60 in
   // columns at most 88 wide, half a unit apart, at least five; names in the
   // caption step. The search field and its text stay Denial's.

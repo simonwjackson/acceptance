@@ -3,7 +3,8 @@
 # with the scenes of a recompithecus/denial checkout (DENIAL, its
 # integration or a branch carrying local/design-language-surfaces) and
 # compares them with dart/denial_test/goldens/acceptance; --update redraws
-# them and copies them back here.
+# them and copies them back here. It runs the other tests in
+# dart/denial_test (the lock's glyph clearance) the same way.
 #
 # It adds this package to DENIAL's plugins/denial_desktop as a path
 # dev dependency and copies the test in: run it on a scratch checkout.
@@ -16,7 +17,7 @@ desktop=$denial/plugins/denial_desktop
 test -f "$desktop/test/support/surface_scenes.dart" ||
   { echo "$denial has no surface scenes (local/design-language-surfaces)" >&2; exit 1; }
 
-cp "$here/dart/denial_test/acceptance_surface_goldens_test.dart" "$desktop/test/"
+cp "$here"/dart/denial_test/acceptance_*_test.dart "$desktop/test/"
 mkdir -p "$desktop/test/goldens/acceptance"
 rm -f "$desktop/test/goldens/acceptance/"*.png
 if [ -d "$here/dart/denial_test/goldens/acceptance" ]; then
@@ -39,10 +40,12 @@ cd "$desktop"
 flutter pub get >/dev/null
 if [ "$update" = --update ]; then
   flutter test --update-goldens test/acceptance_surface_goldens_test.dart
+  flutter test test/acceptance_lock_clearance_test.dart
   mkdir -p "$here/dart/denial_test/goldens/acceptance"
   rm -f "$here/dart/denial_test/goldens/acceptance/"*.png
   cp test/goldens/acceptance/*.png "$here/dart/denial_test/goldens/acceptance/"
   echo "copied $(ls test/goldens/acceptance | wc -l) goldens to dart/denial_test/goldens/acceptance"
 else
-  flutter test test/acceptance_surface_goldens_test.dart
+  flutter test test/acceptance_surface_goldens_test.dart \
+    test/acceptance_lock_clearance_test.dart
 fi

@@ -3,8 +3,8 @@
 //! spacing unit, radii from one base, and the accent only on what is on.
 //! Neutrals are the shell's cool family (`ShellColorScheme`), opaque. Sizes
 //! are the shell's logical pixels as the spec gives them (touch, then
-//! pointer), at the reference App size (`theme::REFERENCE_APP_SCALE`),
-//! turned into an app's own units by `Metric::shell` and `shell_length`.
+//! pointer), turned into an app's own units at the theme's app text
+//! ratio ([`APP_TEXT_RATIO`]) by `Metric::shell_at` and `shell_length`.
 //!
 //! This file is denial-look's `src/contributed.rs`: a build copies it over
 //! the fork's empty one (recompithecus/nutus), so it compiles as a module of
@@ -38,9 +38,18 @@ pub const ACCENTS: [(&str, u32); 12] = [
     ("Rose, bright", 0xFFF28AA8),
 ];
 
+/// An app title of 20 spec lp is as large as a web page's 16 px title.
+const APP_TEXT_RATIO: f32 = 20.0 / 16.0;
+
+/// A length the spec gives in shell lp (touch, then pointer), in an app's
+/// own units at [`APP_TEXT_RATIO`].
+const fn lp(touch: f32, pointer: f32) -> Metric {
+    Metric::shell_at(touch, pointer, APP_TEXT_RATIO)
+}
+
 /// The spacing unit: the grid gutter, the grid inset and a menu's side
 /// padding.
-const UNIT: Metric = Metric::shell(22.0, 12.0);
+const UNIT: Metric = lp(22.0, 12.0);
 const STEP: Steps = Steps::of(UNIT);
 
 pub const DARK: Palette = Palette {
@@ -105,11 +114,11 @@ pub const THEME: Theme = Theme {
         disabled: 0.5,
     },
     type_scale: TypeScale {
-        display: Metric::shell(34.0, 22.0),
-        heading: Metric::shell(26.0, 17.0),
-        title: Metric::shell(20.0, 14.0),
-        body: Metric::shell(16.0, 12.0),
-        caption: Metric::shell(14.0, 12.0),
+        display: lp(34.0, 22.0),
+        heading: lp(26.0, 17.0),
+        title: lp(20.0, 14.0),
+        body: lp(16.0, 12.0),
+        caption: lp(14.0, 12.0),
     },
     weights: Weights {
         regular: 400.0,
@@ -120,7 +129,7 @@ pub const THEME: Theme = Theme {
         gutter: UNIT.touch,
         edge: STEP.m,
         edge_tight: STEP.s,
-        narrow: Metric::shell(400.0, 360.0),
+        narrow: lp(400.0, 360.0),
         group_gap: STEP.m,
         inset: STEP.m,
         inset_y: STEP.m,
@@ -133,28 +142,28 @@ pub const THEME: Theme = Theme {
         panel_pad: STEP.s,
         highlight: STEP.xs,
         // The switch and the inset above and below it.
-        row_floor: Metric::shell(34.0 + 2.0 * 22.0, 20.0 + 2.0 * 12.0),
+        row_floor: lp(34.0 + 2.0 * 22.0, 20.0 + 2.0 * 12.0),
     },
     sizes: Sizes {
-        target: Metric::shell(72.0, 32.0),
-        glyph: Metric::shell(28.0, 18.0),
+        target: lp(72.0, 32.0),
+        glyph: lp(28.0, 18.0),
         plate: Metric::same(0.0),
-        chevron: Metric::shell(28.0 * 0.72, 18.0 * 0.72),
-        switch_width: Metric::shell(58.0, 34.0),
-        switch_height: Metric::shell(34.0, 20.0),
-        knob: Metric::shell(24.0, 14.0),
-        rail: Metric::shell(6.0, 4.0),
-        thumb: Metric::shell(28.0, 16.0),
-        slider_hit: Metric::shell(48.0, 24.0),
-        segment: Metric::shell(48.0, 32.0),
-        field: Metric::shell(60.0, 36.0),
-        bar: Metric::shell(88.0, 48.0),
-        dot: Metric::shell(22.0, 14.0),
-        option: Metric::shell(72.0, 38.0),
+        chevron: lp(28.0 * 0.72, 18.0 * 0.72),
+        switch_width: lp(58.0, 34.0),
+        switch_height: lp(34.0, 20.0),
+        knob: lp(24.0, 14.0),
+        rail: lp(6.0, 4.0),
+        thumb: lp(28.0, 16.0),
+        slider_hit: lp(48.0, 24.0),
+        segment: lp(48.0, 32.0),
+        field: lp(60.0, 36.0),
+        bar: lp(88.0, 48.0),
+        dot: lp(22.0, 14.0),
+        option: lp(72.0, 38.0),
     },
     radii: Radii {
         // ShellRadii.chip: 21 at roundness 1.
-        base: crate::theme::shell_length(21.0),
+        base: crate::theme::shell_length(21.0, APP_TEXT_RATIO),
         group_inset: 0.0,
         group_share: 1.0,
         nested_share: 0.55,
@@ -164,11 +173,11 @@ pub const THEME: Theme = Theme {
     elevation: Elevation {
         island_shadow: false,
         floating: Shadow {
-            offset: Metric::shell(10.0, 8.0),
-            blur: Metric::shell(34.0, 26.0),
+            offset: lp(10.0, 8.0),
+            blur: lp(34.0, 26.0),
             alpha: 0.42,
         },
-        hairline: crate::theme::shell_length(1.0),
+        hairline: crate::theme::shell_length(1.0, APP_TEXT_RATIO),
         row_dividers: false,
     },
     timing: Timing {
@@ -194,6 +203,7 @@ pub const THEME: Theme = Theme {
     accent: AccentRule::Floor { ratio: 4.5 },
     accents: &ACCENTS,
     fonts: &["Adwaita Sans", "Inter", "Noto Sans", "DejaVu Sans"],
+    app_text_ratio: APP_TEXT_RATIO,
 };
 
 #[cfg(test)]
@@ -210,9 +220,12 @@ mod tests {
         assert_eq!(look.palette.canvas, 0x14171D);
         assert_eq!(look.island_fill(), (0x22262D, 1.0));
         // R = 21 x roundness 1.2 in shell lp, R/2 for the pointer.
-        let touch = crate::theme::as_shell_length(look.group_radius());
+        let touch = crate::theme::as_shell_length(look.group_radius(), APP_TEXT_RATIO);
         assert!((touch - 25.2).abs() < 1e-3, "{touch}");
-        let pointer = crate::theme::as_shell_length(look.group_radius_for(crate::Input::Pointer));
+        let pointer = crate::theme::as_shell_length(
+            look.group_radius_for(crate::Input::Pointer),
+            APP_TEXT_RATIO,
+        );
         assert!((pointer - 12.6).abs() < 1e-3, "{pointer}");
     }
 
@@ -233,12 +246,13 @@ mod tests {
 
     #[test]
     fn spacing_is_steps_of_one_unit() {
-        let inset = crate::theme::as_shell_length(THEME.space.inset.touch);
+        let inset = crate::theme::as_shell_length(THEME.space.inset.touch, APP_TEXT_RATIO);
         assert!((inset - 22.0).abs() < 1e-3);
-        let floor = crate::theme::as_shell_length(THEME.space.row_floor.pointer);
+        let floor = crate::theme::as_shell_length(THEME.space.row_floor.pointer, APP_TEXT_RATIO);
         assert!((floor - 44.0).abs() < 1e-3);
         // A highlight leaves u/2 between two highlighted neighbours.
-        let between = 2.0 * crate::theme::as_shell_length(THEME.space.highlight.touch);
+        let between =
+            2.0 * crate::theme::as_shell_length(THEME.space.highlight.touch, APP_TEXT_RATIO);
         assert!((between - 11.0).abs() < 1e-3);
     }
 
@@ -247,7 +261,7 @@ mod tests {
         // The spec's 20 lp title is a web page's 16 px title at the
         // reference App size; Denial draws both at the App size.
         let title = THEME.type_scale.title.touch;
-        assert!((crate::theme::as_shell_length(title) - 20.0).abs() < 1e-3);
+        assert!((crate::theme::as_shell_length(title, THEME.app_text_ratio) - 20.0).abs() < 1e-3);
         for apps_scale in [1.0, 1.25, 1.5, 2.0] {
             let app = title * crate::app_zoom(crate::Surface::Window) * apps_scale;
             let web = 16.0 * apps_scale;

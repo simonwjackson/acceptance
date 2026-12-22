@@ -91,9 +91,9 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
   // big steps down and a half step over the time's digits, the time at the
   // size Denial gives it upright, the cards a big step under the time and a
   // half step apart, fading out past 70 % of the height. Turned, the clock
-  // takes the left half and the cards the right. The face stays white on
-  // every theme, with black behind it (the theme's scrim, 28 %) fading out
-  // by the cards. The cards' padding, gaps and missing hairline are the
+  // takes the left half and the cards the right. The face and its status
+  // row stay white on every theme, with black behind them (the theme's
+  // scrim, 28 %) fading out by the cards. The cards' padding, gaps and missing hairline are the
   // lock's own: the shade's cards wait for the notifications screen.
   lock: ShellLockTokens(
     glyphPlacement: ShellLockGlyphPlacement.statusRow,
@@ -107,6 +107,7 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
     ),
     dateFromRole: true,
     faceScrim: 0.28,
+    statusInFaceInk: true,
     notesOverrun: 88,
     notesFade: 44,
     cards: ShellNotificationTokens(

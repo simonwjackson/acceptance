@@ -13,8 +13,8 @@
 use crate::palette::Palette;
 use crate::spring::springs;
 use crate::theme::{
-    AccentRule, Elevation, Fill, Metric, Radii, Shadow, Sizes, Space, States, Steps, Theme, Tier,
-    Timing, TypeScale, Weights,
+    AccentRule, Elevation, Fill, MarkGround, Metric, PictureMark, Radii, Shadow, Sizes, Space,
+    States, Steps, Theme, Tier, Timing, TypeScale, Weights,
 };
 
 /// The build's themes: Acceptance.
@@ -203,6 +203,17 @@ pub const THEME: Theme = Theme {
     accent: AccentRule::Floor { ratio: 4.5 },
     accents: &ACCENTS,
     fonts: &["Adwaita Sans", "Inter", "Noto Sans", "DejaVu Sans"],
+    // A picked file's check (and a video's play glyph) on a dark disc in
+    // both appearances, so it reads on any picture: the dark canvas at the
+    // dark ground's floor, deep enough to keep the check at 4.5:1 over a
+    // white picture. The disc is as wide as a switch is high.
+    picture_mark: PictureMark {
+        disc: lp(34.0, 20.0),
+        ground: MarkGround::Dark {
+            tier: Tier::Canvas,
+            alpha: DARK.ground_floor,
+        },
+    },
     app_text_ratio: APP_TEXT_RATIO,
 };
 
@@ -277,6 +288,22 @@ mod tests {
         for (name, argb) in ACCENTS {
             let ratio = contrast(argb & 0xFF_FFFF, DARK.control);
             assert!(ratio >= 4.5, "{name} reaches {ratio:.1}:1");
+        }
+    }
+
+    #[test]
+    fn a_picked_check_reads_on_a_white_picture_and_on_a_black_one() {
+        for scheme in ["preferDark", "preferLight"] {
+            let look = Look::from_settings(&serde_json::json!({
+                "appearance": {"theme": "design-language", "colorSchemePreference": scheme}
+            }));
+            let mark = look.picture_mark();
+            assert_eq!(mark.disc, (DARK.canvas, DARK.ground_floor));
+            assert_eq!(mark.ink, DARK.foreground);
+            for picture in [0xFFFFFF, 0x000000] {
+                let ratio = contrast(mark.ink, mark.over(picture));
+                assert!(ratio >= 4.5, "{scheme} over {picture:06X}: {ratio:.2}:1");
+            }
         }
     }
 

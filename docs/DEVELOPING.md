@@ -27,7 +27,8 @@ on every push and daily.
 
 Both keep the id `design-language`, the one `appearance.theme` has named since the theme was
 built into the forks. The forks need their theme layer: recompithecus/denial
-`local/theme-layer` and recompithecus/nutus `local/look-theme-layer`, or an integration build.
+`local/theme-layer` and recompithecus/nutus `local/look-theme-layer` with `local/file-chooser`
+(the disc under a mark over a picture, `picture_mark`), or an integration build.
 
 Check it against checkouts of both forks (scratch copies: it writes into them):
 

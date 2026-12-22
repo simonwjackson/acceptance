@@ -1,0 +1,12 @@
+{
+  "sourceHash": "60483f930e9199cba9a2ece3777c347b06bfd22df6d77ad7ab7a2d465eba6227",
+  "sourceCommit": "e81c9078683510242e250934a5b93994c0526d83+changes",
+  "forkTag": "integration/2026-12-21-890efe4587cb",
+  "forkCommit": "890efe4587cb0899596d0d70ce67e65949b4bc9e",
+  "frameworkRevision": "166b273c3001a6a4debfdb305c083b7a1e9a0732",
+  "frameworkRepository": "https://github.com/denialwm/flutter.git",
+  "engineRevision": "95122026668d749d712dbdb069255e7385e5029f",
+  "dartSdkVersion": "3.14.3",
+  "webShim": "8cf93eecb59b7000fcb1575f1bd2bb1fa9707079b5fb18ea864491e665d91299",
+  "built": "2026-12-22T00:53:06Z on aka"
+}

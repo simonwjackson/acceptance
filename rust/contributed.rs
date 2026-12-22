@@ -3,7 +3,8 @@
 //! spacing unit, radii from one base, and the accent only on what is on.
 //! Neutrals are the shell's cool family (`ShellColorScheme`), opaque. Sizes
 //! are the shell's logical pixels as the spec gives them (touch, then
-//! pointer), turned into an app's own units.
+//! pointer), at the reference App size (`theme::REFERENCE_APP_SCALE`),
+//! turned into an app's own units by `Metric::shell` and `shell_length`.
 //!
 //! This file is denial-look's `src/contributed.rs`: a build copies it over
 //! the fork's empty one (recompithecus/nutus), so it compiles as a module of
@@ -153,7 +154,7 @@ pub const THEME: Theme = Theme {
     },
     radii: Radii {
         // ShellRadii.chip: 21 at roundness 1.
-        base: 21.0 / crate::APP_ZOOM,
+        base: crate::theme::shell_length(21.0),
         group_inset: 0.0,
         group_share: 1.0,
         nested_share: 0.55,
@@ -167,7 +168,7 @@ pub const THEME: Theme = Theme {
             blur: Metric::shell(34.0, 26.0),
             alpha: 0.42,
         },
-        hairline: 1.0 / crate::APP_ZOOM,
+        hairline: crate::theme::shell_length(1.0),
         row_dividers: false,
     },
     timing: Timing {
@@ -209,9 +210,9 @@ mod tests {
         assert_eq!(look.palette.canvas, 0x14171D);
         assert_eq!(look.island_fill(), (0x22262D, 1.0));
         // R = 21 x roundness 1.2 in shell lp, R/2 for the pointer.
-        let touch = look.group_radius() * crate::APP_ZOOM;
+        let touch = crate::theme::as_shell_length(look.group_radius());
         assert!((touch - 25.2).abs() < 1e-3, "{touch}");
-        let pointer = look.group_radius_for(crate::Input::Pointer) * crate::APP_ZOOM;
+        let pointer = crate::theme::as_shell_length(look.group_radius_for(crate::Input::Pointer));
         assert!((pointer - 12.6).abs() < 1e-3, "{pointer}");
     }
 
@@ -232,13 +233,29 @@ mod tests {
 
     #[test]
     fn spacing_is_steps_of_one_unit() {
-        let inset = THEME.space.inset.touch * crate::APP_ZOOM;
+        let inset = crate::theme::as_shell_length(THEME.space.inset.touch);
         assert!((inset - 22.0).abs() < 1e-3);
-        let floor = THEME.space.row_floor.pointer * crate::APP_ZOOM;
+        let floor = crate::theme::as_shell_length(THEME.space.row_floor.pointer);
         assert!((floor - 44.0).abs() < 1e-3);
         // A highlight leaves u/2 between two highlighted neighbours.
-        let between = 2.0 * THEME.space.highlight.touch * crate::APP_ZOOM;
+        let between = 2.0 * crate::theme::as_shell_length(THEME.space.highlight.touch);
         assert!((between - 11.0).abs() < 1e-3);
+    }
+
+    #[test]
+    fn a_row_title_is_as_large_as_a_web_title_at_every_app_size() {
+        // The spec's 20 lp title is a web page's 16 px title at the
+        // reference App size; Denial draws both at the App size.
+        let title = THEME.type_scale.title.touch;
+        assert!((crate::theme::as_shell_length(title) - 20.0).abs() < 1e-3);
+        for apps_scale in [1.0, 1.25, 1.5, 2.0] {
+            let app = title * crate::app_zoom(crate::Surface::Window) * apps_scale;
+            let web = 16.0 * apps_scale;
+            assert!(
+                (app - web).abs() < 1e-3,
+                "at {apps_scale}: {app} lp, web {web} lp"
+            );
+        }
     }
 
     #[test]

@@ -2,10 +2,12 @@
 
 Denial in cool greys, with lavender only where something is on.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.png">
   <img alt="Three Settings screens in Acceptance on a phone: the Settings list, Wallpaper and style, and Sound and vibration" src="docs/readme/hero-light.png">
 </picture>
+</p>
 
 Acceptance is my theme for [Denial](https://github.com/denialwm/denial), the Wayland
 compositor, on the phone and on the desk. Quiet surfaces, two weights, one unit. It's named for
@@ -17,10 +19,12 @@ The accent colour marks switches that are on, Shift, Undo and the focused window
 Sliders, selected tabs and everything else stay grey, so a look down a list shows which
 settings are on.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/accent-dark.png">
   <img alt="Two Settings groups: the Accent colour row lists where lavender goes; Vibration and Keyboard vibration are on in lavender, Touch sounds is off in grey, and the Vibration strength slider is grey" src="docs/readme/accent-light.png">
 </picture>
+</p>
 
 <sub>Every picture on this page is a render of the theme's own code, made by CI. Nothing is mocked up.</sub>
 

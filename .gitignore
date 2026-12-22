@@ -1,2 +1,8 @@
 /in/
 /site/
+# dart/: local build state; pubspec_overrides.yaml points at a Denial checkout.
+/dart/.dart_tool/
+/dart/build/
+/dart/pubspec.lock
+/dart/pubspec_overrides.yaml
+/dart/.flutter-plugins*

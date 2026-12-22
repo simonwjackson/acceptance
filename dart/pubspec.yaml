@@ -1,0 +1,27 @@
+name: acceptance
+description: Acceptance, Simon's design language, as a theme for the Denial shell.
+publish_to: none
+version: 0.0.0
+environment:
+  sdk: ^3.13.0
+  flutter: 3.50.3
+dependencies:
+  # Supplied by Denial: Plugin Manager or the Nix shell build supplies the
+  # installed pair; for local checks, pubspec_overrides.yaml (git-ignored)
+  # points at a denial checkout's packages.
+  denial_sdk: '0.0.0'
+  denial_flutter_sdk: '0.0.0'
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  test: ^1.31.1
+
+denial_plugin:
+  schema: 1
+  name: Acceptance
+  provides:
+    - contract: package:denial_flutter_sdk/themes.dart#ShellThemeContribution
+      count: 1

@@ -1,0 +1,7 @@
+analyzer:
+  exclude:
+    - build/**
+    # Runs inside a Denial checkout (tools/denial-goldens.sh), beside the
+    # fork's scenes it imports.
+    - denial_test/**
+include: package:flutter_lints/flutter.yaml

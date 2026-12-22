@@ -145,3 +145,12 @@ svg.spring text { fill: var(--ink3); font: 12px "Adwaita Sans", sans-serif; }
 .pstrip b.bad { color: #d2453b; }
 .pstrip b.warn { color: #c9a227; }
 .pstrip .fill { display: inline-block; padding: 4px 8px; border-radius: 12px; background: var(--tier2); }
+/* App menu pictures: an island of rows over home, the held icon, a sheet. */
+.pmenu { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; width: 100%; height: 100%; padding: 4px 0; }
+.pmenu .isl, .pmenu .sheet { display: flex; flex-direction: column; gap: 3px; padding: 4px; background: var(--tier2); border-radius: 8px; }
+.pmenu .sheet { position: absolute; left: 4px; right: 4px; bottom: 2px; border-radius: 8px 8px 2px 2px; }
+.pmenu .isl i, .pmenu .sheet i { display: block; width: 44px; height: 6px; border-radius: 3px; background: var(--ink3); }
+.pmenu .isl i.bad { background: #d2453b; }
+.pmenu .isl i.acc { background: var(--accent); }
+.pmenu .isl b { display: block; width: 44px; height: 1px; background: var(--hairline); }
+.pmenu .ico { width: 14px; height: 14px; border-radius: 4px; background: var(--ink2); }

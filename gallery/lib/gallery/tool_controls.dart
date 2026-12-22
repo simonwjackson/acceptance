@@ -1,5 +1,6 @@
 import 'package:denial_flutter_sdk/shell_color_scheme.dart';
 import 'package:denial_flutter_sdk/shell_theme.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -81,9 +82,9 @@ class ToolSlider extends StatelessWidget {
       value: format(value),
       child: Focus(
         onKeyEvent: key,
-        child: Builder(
+        child: ToolKeysListener(
           builder: (context) {
-            final focused = Focus.of(context).hasFocus;
+            final focused = Focus.of(context).hasFocus && toolKeys.value;
             return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -270,14 +271,14 @@ class ToolPress extends StatelessWidget {
       }
       return KeyEventResult.ignored;
     },
-    child: Builder(
+    child: ToolKeysListener(
       builder: (context) => MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           // A click does not take focus, so the ring shows only for keys.
           onTap: onPressed,
-          child: builder(context, Focus.of(context).hasFocus),
+          child: builder(context, Focus.of(context).hasFocus && toolKeys.value),
         ),
       ),
     ),
@@ -300,3 +301,29 @@ Widget toolFocusRing(BuildContext context, bool focused, Widget child) =>
         child: child,
       ),
     );
+
+/// Whether the reader is using keys: set by a key press, cleared by a
+/// pointer press. Tool chrome shows its focus ring only then, so a click
+/// leaves no ring behind.
+final ValueNotifier<bool> toolKeys = () {
+  final keys = ValueNotifier<bool>(false);
+  HardwareKeyboard.instance.addHandler((event) {
+    if (event is KeyDownEvent) keys.value = true;
+    return false;
+  });
+  GestureBinding.instance.pointerRouter.addGlobalRoute((event) {
+    if (event is PointerDownEvent) keys.value = false;
+  });
+  return keys;
+}();
+
+/// Rebuilds [builder] when [toolKeys] changes.
+class ToolKeysListener extends StatelessWidget {
+  const ToolKeysListener({super.key, required this.builder});
+  final WidgetBuilder builder;
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: toolKeys,
+    builder: (context, _, _) => builder(context),
+  );
+}

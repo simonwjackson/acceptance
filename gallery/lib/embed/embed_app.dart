@@ -8,9 +8,12 @@ import 'dart:js_interop_unsafe';
 import 'dart:ui' show FlutterView;
 import 'dart:ui_web' as ui_web;
 
+import 'package:denial_flutter_sdk/localization.dart';
 import 'package:denial_flutter_sdk/shell_theme.dart';
 import 'package:flutter/widgets.dart';
 
+import '../components/app_menu/app_menu_stage.dart';
+import '../components/app_menu/app_menu_states.dart';
 import '../components/recents_load_strip_page.dart';
 import '../components/recents_load_strip_playground.dart';
 import '../components/recents_load_strip_stage.dart';
@@ -92,23 +95,29 @@ class _EmbeddedComponent extends StatelessWidget {
     valueListenable: pageBrightness,
     builder: (context, brightness, _) {
       final theme = acceptanceTheme(brightness);
-      return Directionality(
-        textDirection: TextDirection.ltr,
-        child: ShellTheme(
-          data: theme,
-          child: DefaultTextStyle(
-            style: theme.text.base,
-            child: ColoredBox(
-              color: theme.colors.background,
-              // No height cap from the page: the content sets the height.
-              child: Align(
-                alignment: Alignment.topLeft,
-                heightFactor: 1,
-                child: switch (name) {
-                  'states' => const RecentsLoadStripPage(),
-                  'stage-b' => const RecentsLoadStripStage(),
-                  _ => const RecentsLoadStripPlayground(),
-                },
+      // The shell's strings (the hold menu's rows), in English.
+      return DenialLocalizationScope(
+        locale: const Locale('en'),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: ShellTheme(
+            data: theme,
+            child: DefaultTextStyle(
+              style: theme.text.base,
+              child: ColoredBox(
+                color: theme.colors.background,
+                // No height cap from the page: the content sets the height.
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  heightFactor: 1,
+                  child: switch (name) {
+                    'states' => const RecentsLoadStripPage(),
+                    'stage-b' => const RecentsLoadStripStage(),
+                    'app-menu-stage' => const AppMenuStage(),
+                    'app-menu-states' => const AppMenuStates(),
+                    _ => const RecentsLoadStripPlayground(),
+                  },
+                ),
               ),
             ),
           ),

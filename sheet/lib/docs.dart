@@ -6,8 +6,10 @@ import 'data.dart';
 import 'html.dart';
 import 'page.dart';
 import 'rules_apps.dart';
+import 'rules_app_menu.dart';
 import 'rules_colour.dart';
 import 'rules_form.dart';
+import 'rules_gallery.dart';
 import 'rules_kit.dart';
 import 'rules_more.dart';
 import 'rules_recents.dart';
@@ -44,6 +46,7 @@ const List<(String, List<NavItem>)> nav = [
     'Reference',
     [
       (title: 'Components', slug: 'components'),
+      (title: 'App menu', slug: 'app-menu'),
       (title: 'Recents load strip', slug: 'recents-load-strip'),
       (title: 'Tokens', slug: 'tokens'),
     ],
@@ -128,6 +131,7 @@ Map<String, String> docsPages(SheetData data, String toolDir) {
     'rules': rulesTopic(data),
     'glass': compareTopic(data, toolDir),
     'components': componentsTopic(data),
+    'app-menu': appMenuTopic(),
     'recents-load-strip': recentsLoadStripTopic(),
     'tokens': tokenTopic(),
   };
@@ -139,7 +143,10 @@ Map<String, String> docsPages(SheetData data, String toolDir) {
           data,
           e.key,
           e.value!,
-          js: e.key == 'recents-load-strip' ? recentsLoadStripJs : const [],
+          js: _live.contains(e.key) ? galleryJs : const [],
         ),
   };
 }
+
+/// The pages with live components (gallery/): they load Flutter.
+const Set<String> _live = {'app-menu', 'recents-load-strip'};

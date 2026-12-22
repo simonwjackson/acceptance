@@ -1,4 +1,4 @@
-// Reference › Recents load strip: start the shell's widget (Flutter web,
+// The gallery's live components on a docs page: start the shell's widgets (Flutter web,
 // multi-view) in the page's host elements. Each view sizes to its content's
 // height (no height cap) and follows the page's Dark / Light switch:
 // Flutter reads window.acceptanceAppearance at start-up and installs

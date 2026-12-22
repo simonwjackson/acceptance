@@ -2,19 +2,10 @@
 // web and embedded live (Flutter multi-view, one view per host element):
 // a Playground, the four fixed states, Do / Avoid and the tokens it reads.
 // The Flutter build sits beside the page in flutter/ (see
-// recents-load-strip.js); the page's Dark / Light switch drives it.
+// gallery.js); the page's Dark / Light switch drives it.
 import 'html.dart';
+import 'rules_gallery.dart';
 import 'rules_kit.dart';
-
-/// The page's scripts, after the frame's own.
-const List<String> recentsLoadStripJs = [
-  'flutter/flutter.js',
-  'flutter/build-config.js',
-  'recents-load-strip.js',
-];
-
-String _view(String id, String component, String label) =>
-    '<div class="fview" id="$id" data-component="$component" role="group" aria-label="${esc(label)}"></div>';
 
 String _pic(String html) => '<span class="pstrip">$html</span>';
 
@@ -70,9 +61,9 @@ Topic recentsLoadStripTopic() => (
       '''
 <h3>Playground</h3>
 <p>The shell’s own widget, live, under a stand-in Recents card. Adjust values under the stage changes what it shows; tap the strip to press it.</p>
-${_view('rls-playground', 'stage-b', 'Recents load strip playground')}
+${flutterView('rls-playground', 'stage-b', 'Recents load strip playground')}
 <h3>States</h3>
-${_view('rls-states', 'states', 'Recents load strip states')}
+${flutterView('rls-states', 'states', 'Recents load strip states')}
 <h3>Do / Avoid</h3>
 ${_rules()}
 ${_tokens()}

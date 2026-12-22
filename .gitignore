@@ -6,3 +6,9 @@
 /dart/pubspec.lock
 /dart/pubspec_overrides.yaml
 /dart/.flutter-plugins*
+# gallery/: local build state; build-web.sh writes pubspec_overrides.yaml.
+/gallery/.dart_tool/
+/gallery/build/
+/gallery/pubspec.lock
+/gallery/pubspec_overrides.yaml
+/gallery/.flutter-plugins*

@@ -1,0 +1,26 @@
+name: acceptance_gallery
+description: Acceptance's component gallery - real Denial shell widgets compiled for the web.
+publish_to: none
+version: 0.0.0
+environment:
+  sdk: ^3.13.0
+  flutter: 3.50.3
+dependencies:
+  flutter:
+    sdk: flutter
+  # The theme, from this repository.
+  acceptance:
+    path: ../dart
+  # Supplied by a Denial checkout: build-web.sh writes pubspec_overrides.yaml
+  # (git-ignored) pointing at its packages, as dart/ does for local checks.
+  denial_desktop: '0.0.0'
+  denial_flutter_sdk: '0.0.0'
+  denial_sdk: '0.0.0'
+  material_ui: ^1.14.0
+flutter:
+  uses-material-design: true
+  fonts:
+    # The theme's face; the docs site loads the same file.
+    - family: Adwaita Sans
+      fonts:
+        - asset: fonts/AdwaitaSans-Regular.ttf

@@ -1,0 +1,69 @@
+--- a/packages/flutter/lib/src/rendering/image_filter_config.dart
++++ b/packages/flutter/lib/src/rendering/image_filter_config.dart
+@@ -257,9 +257,6 @@
+       sigmaY: sigmaY,
+       tileMode: tileMode,
+       bounds: bounded ? context.bounds : null,
+-      downsampleScale: downsampleScale,
+-      backdropAlphaThreshold: backdropAlphaThreshold,
+-      backdropAlphaThresholdIsSingleSurface: backdropAlphaThresholdIsSingleSurface,
+     );
+   }
+ 
+@@ -386,35 +383,7 @@
+ 
+   @override
+   ui.ImageFilter resolve(ImageFilterContext context) {
+-    return ui.ImageFilter.glass(
+-      sigmaX: sigmaX,
+-      sigmaY: sigmaY,
+-      shape: ui.RRect.fromRectAndCorners(
+-        context.bounds,
+-        topLeft: topLeft,
+-        topRight: topRight,
+-        bottomRight: bottomRight,
+-        bottomLeft: bottomLeft,
+-      ),
+-      downsampleScale: downsampleScale,
+-      thickness: thickness,
+-      refraction: refraction,
+-      dispersion: dispersion,
+-      saturation: saturation,
+-      tint: tint,
+-      tintStrength: tintStrength,
+-      brightness: brightness,
+-      lightAngle: lightAngle,
+-      lightIntensity: lightIntensity,
+-      edgeStrength: edgeStrength,
+-      bevelWidthScale: bevelWidthScale,
+-      refractionDepthScale: refractionDepthScale,
+-      rimWidth: rimWidth,
+-      rimFalloff: rimFalloff,
+-      oppositeLightStrength: oppositeLightStrength,
+-      backdropAlphaThreshold: backdropAlphaThreshold,
+-      backdropAlphaThresholdIsSingleSurface: backdropAlphaThresholdIsSingleSurface,
+-    );
++    return ui.ImageFilter.blur(sigmaX: sigmaX, sigmaY: sigmaY); // WEB SHIM: no glass filter on web
+   }
+ 
+   @override
+--- a/packages/flutter/lib/src/rendering/layer.dart
++++ b/packages/flutter/lib/src/rendering/layer.dart
+@@ -2180,12 +2180,11 @@
+ 
+   @override
+   void addToScene(ui.SceneBuilder builder) {
+-    engineLayer = builder.pushOutputRelativeTransform(
+-      offsetFactor.dx,
+-      offsetFactor.dy,
+-      fallbackSize.width,
+-      fallbackSize.height,
+-      oldLayer: _engineLayer as ui.OutputRelativeTransformEngineLayer?,
++    // WEB SHIM: no output-relative transform on web.
++    engineLayer = builder.pushOffset(
++      _fallbackOffset.dx,
++      _fallbackOffset.dy,
++      oldLayer: _engineLayer as ui.OffsetEngineLayer?,
+     );
+     addChildrenToScene(builder);
+     builder.pop();

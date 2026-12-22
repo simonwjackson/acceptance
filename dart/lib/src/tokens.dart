@@ -93,8 +93,8 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
   // half step apart, fading out past 70 % of the height. Turned, the clock
   // takes the left half and the cards the right. The face and its status
   // row stay white on every theme, with black behind them (the theme's
-  // scrim, 28 %) fading out by the cards. The cards' padding, gaps and missing hairline are the
-  // lock's own: the shade's cards wait for the notifications screen.
+  // scrim, 28 %) fading out by the cards. The cards are the shade's
+  // (notifications, below), a group showing its newest row only.
   lock: ShellLockTokens(
     glyphPlacement: ShellLockGlyphPlacement.statusRow,
     glyph: 22,
@@ -110,13 +110,63 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
     statusInFaceInk: true,
     notesOverrun: 88,
     notesFade: 44,
-    cards: ShellNotificationTokens(
-      horizontalMargin: 22,
-      rowSpacing: 11,
-      horizontalContentInset: 22,
-      verticalContentInset: 22,
-      outline: false,
-    ),
+  ),
+  // Notifications, "B grouped" of the notifications mock-up as Simon picked
+  // it (22 Dec 2026), in the shade, the banner and on the lock screen alike:
+  // the words lead (the title in the title step, the body in the second ink,
+  // the app and time last in the third, actions as words with no fill), and
+  // an app's notifications in one group that names the app once, shows its
+  // newest three rows (one locked) and counts the rest. Lock A's container:
+  // a unit from the sides, a half unit apart, a unit of padding, tier 1, R,
+  // no line. The banner floats over an app on the panel's fill and edge.
+  notifications: ShellNotificationTokens(
+    horizontalMargin: 22,
+    rowSpacing: 11,
+    horizontalContentInset: 22,
+    verticalContentInset: 22,
+    leadingArtwork: 40,
+    leadingGap: 16.5,
+    groupHeaderFontSize: 14,
+    groupHeaderWeight: FontWeight.w400,
+    titleFontSize: 20,
+    titleWeight: FontWeight.w500,
+    titleHeight: 1.25,
+    bodyFontSize: 16,
+    bodyHeight: 1.3,
+    bodyMaxLines: 3,
+    bodySecondaryInk: true,
+    copySpacing: 5.5,
+    sectionSpacing: 11,
+    actionStyle: ShellNotificationActionStyle.words,
+    actionsAlwaysShown: true,
+    actionHeight: 44,
+    actionMinimumWidth: 44,
+    actionHorizontalInset: 0,
+    actionSpacing: 22,
+    actionFontSize: 16,
+    actionWeight: FontWeight.w500,
+    dismissButton: true,
+    dismissExtent: 44,
+    dismissIcon: 18,
+    dismissInset: 11,
+    outline: false,
+    fill: ShellNotificationFill.tier1,
+    bannerFill: ShellNotificationFill.panel,
+    bannerOutline: true,
+    bannerMaxWidth: 560,
+    listMaxWidth: 652,
+    meta: ShellNotificationMeta.afterBody,
+    metaFontSize: 14,
+    metaWeight: FontWeight.w400,
+    grouping: ShellNotificationGrouping.appGroup,
+    groupIcon: 22,
+    groupHeadTop: 16.5,
+    groupHeadExtent: 44,
+    groupRowInset: 55,
+    groupRowEndInset: 66,
+    groupRowSpacing: 16.5,
+    groupRows: 3,
+    lockGroupRows: 1,
   ),
   // Home, direction A "Denial's shapes" of the home mock-up as Simon picked
   // it (22 Dec 2026): Denial's grid, icons and layout, only values change.

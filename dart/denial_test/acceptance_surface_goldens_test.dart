@@ -3,7 +3,9 @@
 // test of this package on its own: tools/denial-goldens.sh copies it, with
 // goldens/, into a recompithecus/denial checkout and runs it there. Test
 // font, so the goldens are the same on every host. Every scene is dark; the
-// lock's, home's and the open folder's are drawn light as well.
+// lock's, home's, the open folder's and the notifications' are drawn light
+// as well. The grouped scenes draw one app's four notifications as a group
+// with its row limit.
 //
 // To redraw after a deliberate change: tools/denial-goldens.sh DENIAL --update
 import 'package:acceptance/acceptance.dart';
@@ -13,7 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'support/surface_scenes.dart';
 
 void main() {
-  for (final scene in surfaceScenes) {
+  for (final scene in [...surfaceScenes, ...notificationGroupScenes]) {
     final modes = [
       ('', ShellColorScheme.dark),
       if (_drawnLight(scene.name)) ('-light', ShellColorScheme.light),
@@ -43,7 +45,13 @@ void main() {
   }
 }
 
-/// The lock's face and home's names stay white on a light theme, and an
-/// open folder's panel turns light: these scenes are drawn light as well.
+/// The lock's face and home's names stay white on a light theme; an open
+/// folder's panel and the notifications' cards turn light: these scenes are
+/// drawn light as well.
 bool _drawnLight(String scene) =>
-    scene.startsWith('lock') || scene == 'home' || scene == 'folder';
+    scene.startsWith('lock') ||
+    scene.startsWith('history') ||
+    scene == 'home' ||
+    scene == 'folder' ||
+    scene == 'cards' ||
+    scene == 'banner';

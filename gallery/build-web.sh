@@ -7,8 +7,10 @@
 # DENIAL: a checkout of recompithecus/denial at an integration tag.
 # KIT: Denial's Flutter kit (default ~/hnfi/kit). It is copied, never
 # changed: the copy drops the kit's host-only local engine, takes upstream's
-# web engine for the same engine revision and carries web-shim/*.patch
-# (README.md, "Where web differs from the phone").
+# web engine for the same engine revision and carries web-shims/*.patch.
+# The checkout is copied too (packages/, plugins/, protocol/), with web-shims/sdk/
+# over the SDK files that need dart:ffi; it fails when one of those
+# originals changed (README.md, "Where web differs from the phone").
 set -euo pipefail
 denial=$(cd "${1:?usage: build-web.sh DENIAL [KIT]}" && pwd)
 kit=${2:-$HOME/hnfi/kit}
@@ -24,12 +26,13 @@ tag=$(git -C "$denial" describe --tags --exact-match HEAD 2>/dev/null || echo no
 fork_commit=$(git -C "$denial" rev-parse HEAD)
 
 # 1. The kit copy, with the web shim, rebuilt when the kit or shim changes.
-shim_hash=$(cat "$here"/web-shim/*.patch | sha256sum | cut -d' ' -f1)
-kit_id="$(cat "$kit/flutter/bin/cache/flutter.version.json" | sha256sum | cut -d' ' -f1)-$shim_hash"
+shim_hash=$(cd "$here/web-shims" && find . -type f | LC_ALL=C sort | xargs cat | sha256sum | cut -d' ' -f1)
+kit_shim=$(cat "$here"/web-shims/*.patch | sha256sum | cut -d' ' -f1)
+kit_id="$(cat "$kit/flutter/bin/cache/flutter.version.json" | sha256sum | cut -d' ' -f1)-$kit_shim"
 if [ "$(cat "$work/kit.id" 2>/dev/null)" != "$kit_id" ]; then
   rm -rf "$work/kit"
   cp -a "$kit/." "$work/kit/"
-  for p in "$here"/web-shim/*.patch; do
+  for p in "$here"/web-shims/*.patch; do
     patch -d "$work/kit/flutter" -p1 --no-backup-if-mismatch < "$p"
   done
   echo "$kit_id" > "$work/kit.id"
@@ -47,22 +50,45 @@ fl precache --web >/dev/null
 art="$root/bin/cache/artifacts/engine/linux-x64"
 ln -sf "$work/kit/engine/out/denial_host_release/impellerc" "$art/impellerc"
 
-# 2. The build, against the Denial checkout's packages.
+# 2. The checkout's packages, copied, with the SDK's web shims over the
+# files that need dart:ffi. Each shim stands for one original whose hash
+# is in web-shims/sdk/ORIGINALS.sha256: a changed original stops the build.
+sdk_src="$denial/packages/denial_flutter_sdk/lib/src"
+if ! (cd "$sdk_src" && sha256sum --quiet -c "$here/web-shims/sdk/ORIGINALS.sha256"); then
+  echo "build-web: FAIL, a file web-shims/sdk/ stands in for changed in $denial." >&2
+  echo "Compare its public API with the shim, update the shim, then" >&2
+  echo "  (cd $sdk_src && sha256sum <files>) > gallery/web-shims/sdk/ORIGINALS.sha256" >&2
+  exit 1
+fi
+mkdir -p "$work/denial"
+rsync -a --delete --exclude .dart_tool --exclude build \
+  "$denial/packages" "$denial/plugins" "$denial/protocol" "$work/denial/"
+(cd "$here/web-shims/sdk" && find . -name '*.dart' -exec cp {} "$work/denial/packages/denial_flutter_sdk/lib/src/{}" \;)
+# And sdk.patch over the SDK files that call the fork engine's own APIs or
+# write 64-bit literals; no fuzz, so a changed original stops the build.
+if ! patch -d "$work/denial" -p1 --fuzz=0 --no-backup-if-mismatch -s \
+  < "$here/web-shims/sdk/sdk.patch"; then
+  echo "build-web: FAIL, web-shims/sdk/sdk.patch no longer applies to $denial." >&2
+  exit 1
+fi
+copy="$work/denial"
+
+# 3. The build, against the copy's packages.
 cat > "$here/pubspec_overrides.yaml" <<EOF
 dependency_overrides:
   denial_desktop:
-    path: $denial/plugins/denial_desktop
+    path: $copy/plugins/denial_desktop
   denial_flutter_sdk:
-    path: $denial/packages/denial_flutter_sdk
+    path: $copy/packages/denial_flutter_sdk
   denial_sdk:
-    path: $denial/packages/denial_sdk
+    path: $copy/packages/denial_sdk
 EOF
 cd "$here"
 fl pub get >/dev/null
 # font-subset does not run either: the full icon font ships.
 fl build web --release --no-wasm-dry-run --no-tree-shake-icons
 
-# 3. The bundle: no CanvasKit (Flutter's CDN serves it for this engine
+# 4. The bundle: no CanvasKit (Flutter's CDN serves it for this engine
 # revision), and none of the SDK's assets the gallery never draws.
 rm -rf "$out"
 mkdir -p "$out"

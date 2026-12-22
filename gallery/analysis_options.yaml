@@ -1,0 +1,7 @@
+analyzer:
+  exclude:
+    # SDK files that build-web.sh copies into the Denial checkout copy;
+    # their relative imports resolve only there.
+    - web-shims/**
+    - build/**
+    - web/**

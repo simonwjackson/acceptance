@@ -1,0 +1,115 @@
+--- a/packages/denial_flutter_sdk/lib/src/models/denial_window.dart
++++ b/packages/denial_flutter_sdk/lib/src/models/denial_window.dart
+@@ -166,7 +166,8 @@
+ 
+   bool get isValid =>
+       textureId > 0 &&
+-      textureId <= 0x7fffffffffffffff &&
++      textureId <= 0x1fffffffffffff // WEB SHIM: 2^53 - 1, JavaScript's largest exact int
++          &&
+       width > 0 &&
+       width <= 8192 &&
+       height > 0 &&
+--- a/packages/denial_flutter_sdk/lib/src/platform/denial_wire.dart
++++ b/packages/denial_flutter_sdk/lib/src/platform/denial_wire.dart
+@@ -142,7 +142,8 @@
+ 
+   int _takeSequence() {
+     final sequence = _nextSequence;
+-    _nextSequence = sequence >= 0x7ffffffffffffffe ? 1 : sequence + 1;
++    _nextSequence = sequence >= 0x1ffffffffffffe // WEB SHIM: within JavaScript's exact ints
++        ? 1 : sequence + 1;
+     return sequence;
+   }
+ }
+--- a/packages/denial_flutter_sdk/lib/src/platform/wire_events.dart
++++ b/packages/denial_flutter_sdk/lib/src/platform/wire_events.dart
+@@ -347,7 +347,8 @@
+       final sourceHeight = data.getFloat64(120, Endian.little);
+       if (surfaceId <= 0 ||
+           textureId <= 0 ||
+-          textureId > 0x7fffffffffffffff ||
++          textureId > 0x1fffffffffffff // WEB SHIM: 2^53 - 1
++          ||
+           width <= 0 ||
+           height <= 0 ||
+           transform > 7 ||
+--- a/packages/denial_flutter_sdk/lib/src/widgets/window_backdrop_cache.dart
++++ b/packages/denial_flutter_sdk/lib/src/widgets/window_backdrop_cache.dart
+@@ -739,24 +739,8 @@
+         math.sqrt(global[4] * global[4] + global[5] * global[5]) *
+         _devicePixelRatio;
+     final scale = math.max((scaleX + scaleY) / 2, 1e-6);
+-    return ui.ImageFilter.glass(
+-      shape: shape,
+-      thickness: glass.thickness * _devicePixelRatio / scale,
+-      refraction: glass.refraction,
+-      dispersion: glass.dispersion,
+-      saturation: glass.saturation,
+-      tint: glass.tint,
+-      tintStrength: glass.tintStrength,
+-      brightness: glass.brightness,
+-      lightAngle: glass.lightAngle,
+-      lightIntensity: glass.lightIntensity,
+-      edgeStrength: glass.edgeStrength,
+-      bevelWidthScale: glass.bevelWidthScale,
+-      refractionDepthScale: glass.refractionDepthScale,
+-      rimWidth: glass.rimWidth,
+-      rimFalloff: glass.rimFalloff,
+-      oppositeLightStrength: glass.oppositeLightStrength,
+-    );
++    // WEB SHIM: no glass filter on the web; no filter at all.
++    return ui.ImageFilter.blur();
+   }
+ 
+   /// Sets the uniforms of window_glass.frag. Its lengths are physical pixels.
+@@ -907,13 +891,11 @@
+ 
+   @override
+   void addToScene(ui.SceneBuilder builder) {
+-    engineLayer = builder.pushFrozenGlass(
+-      glass: _glass!,
+-      frost: _frost!,
+-      frostRect: _frostRect,
+-      overlay: _overlay,
+-      opacity: _opacity,
+-      oldLayer: engineLayer as ui.FrozenGlassEngineLayer?,
++    // WEB SHIM: no frozen glass on the web; the children alone.
++    engineLayer = builder.pushOffset(
++      0,
++      0,
++      oldLayer: engineLayer as ui.OffsetEngineLayer?,
+     );
+     addChildrenToScene(builder);
+     builder.pop();
+--- a/packages/denial_flutter_sdk/lib/src/widgets/window_plane.dart
++++ b/packages/denial_flutter_sdk/lib/src/widgets/window_plane.dart
+@@ -343,23 +343,11 @@
+ 
+   @override
+   void addToScene(ui.SceneBuilder builder) {
+-    engineLayer = builder.pushWindowSurface(
+-      bounds,
+-      contentBounds: content,
+-      materialBounds: material,
+-      radius: radius,
+-      frameColor: frameColor,
+-      backdrop: backdrop,
+-      textureId: texture == null
+-          ? -1
+-          : texture!.isValid
+-          ? texture!.id
+-          : 0,
+-      textureBounds: textureBounds,
+-      textureTransform: textureTransform.storage,
+-      textureOpacity: texture?.opacity.clamp(0.0, 1.0) ?? 1,
+-      filterQuality: filterQuality,
+-      oldLayer: engineLayer as ui.WindowSurfaceEngineLayer?,
++    // WEB SHIM: no window surfaces on the web; the children alone.
++    engineLayer = builder.pushOffset(
++      0,
++      0,
++      oldLayer: engineLayer as ui.OffsetEngineLayer?,
+     );
+     if (texture == null) addChildrenToScene(builder);
+     builder.pop();

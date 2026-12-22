@@ -5,6 +5,7 @@
 import 'data.dart';
 import 'html.dart';
 import 'page.dart';
+import 'rules_apps.dart';
 import 'rules_colour.dart';
 import 'rules_form.dart';
 import 'rules_kit.dart';
@@ -33,6 +34,7 @@ const List<(String, List<NavItem>)> nav = [
     'Theme',
     [
       (title: 'Themes', slug: 'themes'),
+      (title: 'In apps', slug: 'apps'),
       (title: 'Do not', slug: 'do-not'),
       (title: 'Rules checked', slug: 'rules'),
       (title: 'Glass guide', slug: 'glass'),
@@ -121,6 +123,7 @@ Map<String, String> docsPages(SheetData data, String toolDir) {
     'icons': iconsTopic(dl),
     'motion': motionTopic(dl),
     'themes': themesTopic(dl),
+    'apps': appsTopic(),
     'do-not': dontTopic(),
     'rules': rulesTopic(data),
     'glass': compareTopic(data, toolDir),

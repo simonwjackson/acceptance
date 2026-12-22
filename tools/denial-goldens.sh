@@ -4,7 +4,8 @@
 # integration or a branch carrying local/design-language-surfaces) and
 # compares them with dart/denial_test/goldens/acceptance; --update redraws
 # them and copies them back here. It runs the other tests in
-# dart/denial_test (the lock's glyph clearance) the same way.
+# dart/denial_test (the lock's glyph clearance, its notifications' drag)
+# the same way.
 #
 # It adds this package to DENIAL's plugins/denial_desktop as a path
 # dev dependency and copies the test in: run it on a scratch checkout.
@@ -40,12 +41,11 @@ cd "$desktop"
 flutter pub get >/dev/null
 if [ "$update" = --update ]; then
   flutter test --update-goldens test/acceptance_surface_goldens_test.dart
-  flutter test test/acceptance_lock_clearance_test.dart
+  flutter test $(ls test/acceptance_*_test.dart | grep -v surface_goldens)
   mkdir -p "$here/dart/denial_test/goldens/acceptance"
   rm -f "$here/dart/denial_test/goldens/acceptance/"*.png
   cp test/goldens/acceptance/*.png "$here/dart/denial_test/goldens/acceptance/"
   echo "copied $(ls test/goldens/acceptance | wc -l) goldens to dart/denial_test/goldens/acceptance"
 else
-  flutter test test/acceptance_surface_goldens_test.dart \
-    test/acceptance_lock_clearance_test.dart
+  flutter test test/acceptance_*_test.dart
 fi

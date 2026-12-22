@@ -37,8 +37,6 @@ The guide shows each colour, size, corner and movement, in light and dark.
 
 ## Install
 
-<!-- SIMON: check this section. It says only what is true on 2026-12-22. -->
-
 You can't install Acceptance on its own yet. Today it runs on my own phone as part of my Denial
 setup. I'm moving its code into this repository now, and this section will say how to install it
 once that works.

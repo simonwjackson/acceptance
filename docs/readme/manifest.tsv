@@ -1,0 +1,21 @@
+# The README's pictures and what each is made from. tools/readme-images.sh reads it.
+# image: the file in docs/readme/. piece: its part in that picture (the layout is in the script).
+# source: a still or render under the Denial fork's UI sheet (https://recompithecus.github.io/denial/),
+#   without "--MODE.png"; or page:FILE for a page of this repository's guide, built from sheet/.
+# modes: which appearances the picture uses. size: the source's expected size (the run stops
+#   when a source changes size, so a crop never lands in the wrong place). crop: WxH+X+Y in
+#   source pixels, or "-" for the whole source.
+#
+# image	piece	source	modes	size	crop
+hero-split.png	left	stills/settings-phone-home--design-language	light dark	972x2022	972x1641+0+0
+hero-split.png	middle	stills/settings-phone-style--design-language	light dark	972x2022	972x1716+0+0
+hero-split.png	right	stills/settings-phone-sound--design-language	light dark	972x2022	972x1660+0+0
+accent.png	left	stills/settings-phone-style--design-language	dark	972x2022	884x694+44+198
+accent.png	right	stills/settings-phone-sound--design-language	dark	972x2022	884x770+44+1163
+desk-pair.png	back	stills/settings-desk-style--design-language	light	1600x1120	-
+desk-pair.png	front	stills/settings-desk-style--design-language	dark	1600x1120	-
+shell-pair.png	notification	renders/notification--design-language	dark light	400x200	-
+shell-pair.png	tiles	renders/quick-tiles--design-language	dark light	400x180	-
+shell-pair.png	undo	renders/undo-bar--design-language	dark light	560x140	-
+shell-pair.png	menu	renders/app-menu--design-language	dark light	400x420	-
+guide-split.png	page	page:colour.html	light dark	2560x1600	2560x1400+0+0

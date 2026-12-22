@@ -1,0 +1,129 @@
+name: README images
+run-name: README images (${{ github.event_name }}${{ github.event.client_payload.ref && format(' {0}', github.event.client_payload.ref) || '' }})
+
+# Remakes docs/readme/*.png with tools/readme-images.sh from the newest stills and renders the
+# Denial fork's UI sheet publishes (https://recompithecus.github.io/denial/) and from this
+# repository's guide. Commits only when a picture's bytes changed.
+#
+# - repository_dispatch "denial-sheet-published": sent by the fork's ui-sheet.yml after it
+#   publishes (payload: denial_sha, ref). Waits until the published sheet carries that commit.
+# - schedule: hourly, a cheap check; it does the work only when the published sheet, the guide's
+#   source or the tool changed since the last run (actions cache), and then rebuilds Pages too.
+# - push: when the guide's source, the tool or the manifest changes on main.
+# - workflow_dispatch: by hand; always does the work.
+on:
+  repository_dispatch:
+    types: [denial-sheet-published]
+  schedule:
+    - cron: "41 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - sheet/**
+      - tools/readme-images.sh
+      - tools/fetch-data.sh
+      - docs/readme/manifest.tsv
+      - .github/workflows/readme-images.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: readme-images
+  cancel-in-progress: false
+
+env:
+  DATA_BASE: https://recompithecus.github.io/denial/
+
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Wait for the dispatched sheet
+        if: github.event_name == 'repository_dispatch' && github.event.client_payload.denial_sha
+        env:
+          WANT: ${{ github.event.client_payload.denial_sha }}
+        run: |
+          set -euo pipefail
+          for _ in $(seq 60); do
+            got=$(curl -fsSL --retry 3 "${DATA_BASE}provenance.json?$(date +%s)" | jq -r .denial.commit)
+            [ "$got" = "$WANT" ] && { echo "published sheet carries $WANT"; exit 0; }
+            echo "published sheet carries $got, waiting for $WANT"; sleep 20
+          done
+          echo "::warning::the published sheet never showed $WANT; using what is there"
+
+      - name: What the pictures would be made from
+        id: key
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "${DATA_BASE}provenance.json" -o "$RUNNER_TEMP/provenance.json"
+          hash=$( { sha256sum "$RUNNER_TEMP/provenance.json"; git ls-files -s sheet tools/readme-images.sh \
+            tools/fetch-data.sh docs/readme/manifest.tsv; } | sha256sum | cut -c1-32)
+          echo "key=readme-images-$hash" >>"$GITHUB_OUTPUT"
+
+      - name: Seen it already?
+        id: seen
+        if: github.event_name == 'schedule'
+        uses: actions/cache/restore@v4
+        with:
+          path: .readme-images-seen
+          key: ${{ steps.key.outputs.key }}
+          lookup-only: true
+
+      - name: Install Nix
+        if: steps.seen.outputs.cache-hit != 'true'
+        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31
+        with:
+          github_access_token: ${{ github.token }}
+
+      - name: Make the pictures
+        id: make
+        if: steps.seen.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          tools/readme-images.sh docs/readme "$DATA_BASE" | tee "$RUNNER_TEMP/made.txt"
+          echo "source=$(grep '^source: ' "$RUNNER_TEMP/made.txt" | tail -1 | cut -c9-)" >>"$GITHUB_OUTPUT"
+
+      - name: Commit when a picture changed
+        if: steps.seen.outputs.cache-hit != 'true'
+        env:
+          SOURCE: ${{ steps.make.outputs.source }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- docs/readme; then
+            echo "No picture changed; nothing to commit." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --stat -- docs/readme | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/readme
+          git commit -q -m "README images from the newest sheet" -m "Source: $SOURCE" -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            echo "push attempt $attempt failed; retrying"; sleep 10
+          done
+          echo "Committed $(git rev-parse --short HEAD): $SOURCE" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Rebuild Pages for a new sheet
+        if: github.event_name == 'schedule' && steps.seen.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+
+      - name: Remember what was made
+        if: steps.seen.outputs.cache-hit != 'true'
+        run: echo "${{ steps.key.outputs.key }}" >.readme-images-seen
+      - uses: actions/cache/save@v4
+        if: steps.seen.outputs.cache-hit != 'true'
+        continue-on-error: true  # the key exists already after a by-hand run
+        with:
+          path: .readme-images-seen
+          key: ${{ steps.key.outputs.key }}

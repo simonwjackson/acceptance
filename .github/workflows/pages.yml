@@ -7,6 +7,9 @@ run-name: Acceptance sheet at ${{ github.sha }}
 on:
   push:
     branches: [main]
+  # Sent by the Denial fork's ui-sheet.yml after it publishes new exports.
+  repository_dispatch:
+    types: [denial-sheet-published]
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
@@ -28,6 +31,17 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Wait for the dispatched exports
+        if: github.event_name == 'repository_dispatch' && github.event.client_payload.denial_sha
+        env:
+          WANT: ${{ github.event.client_payload.denial_sha }}
+        run: |
+          for _ in $(seq 60); do
+            got=$(curl -fsSL --retry 3 "${DATA_BASE}provenance.json?$(date +%s)" | jq -r .denial.commit)
+            [ "$got" = "$WANT" ] && exit 0
+            echo "published exports carry $got, waiting for $WANT"; sleep 20
+          done
+          echo "::warning::the published exports never showed $WANT; building from what is there"
       - uses: dart-lang/setup-dart@v1
       - name: Check the page chrome's spacing scale
         run: tools/check-chrome.sh

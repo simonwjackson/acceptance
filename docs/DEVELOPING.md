@@ -35,3 +35,15 @@ Check it against checkouts of both forks (scratch copies: it writes into them):
 tools/check.sh ../denial ../nutus             # dart: analyze, format, test; rust: denial-look's tests
 tools/denial-goldens.sh ../denial [--update]  # home, lock and notifications with the fork's scenes
 ```
+
+### The README's pictures
+
+`tools/readme-images.sh docs/readme` remakes `docs/readme/*.png` from the newest stills and
+renders the fork's UI sheet publishes, and from the guide built from `sheet/`. Every tool comes
+from one pinned nixpkgs, so the same inputs give the same bytes. `docs/readme/manifest.tsv`
+names each picture's sources, modes and crops; when a source changes size, the run stops and
+names the crop to update.
+
+`.github/workflows/readme-images.yml` runs it when the fork's `ui-sheet.yml` sends
+`denial-sheet-published`, hourly as a check, on changes to the guide or the tool, and by hand,
+and commits only when a picture changed. The same dispatch rebuilds Pages (`pages.yml`).

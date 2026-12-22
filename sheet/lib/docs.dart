@@ -9,6 +9,7 @@ import 'rules_colour.dart';
 import 'rules_form.dart';
 import 'rules_kit.dart';
 import 'rules_more.dart';
+import 'rules_recents.dart';
 import 'sections_components.dart';
 import 'sections_rules.dart';
 import 'sections_tokens.dart';
@@ -41,6 +42,7 @@ const List<(String, List<NavItem>)> nav = [
     'Reference',
     [
       (title: 'Components', slug: 'components'),
+      (title: 'Recents load strip', slug: 'recents-load-strip'),
       (title: 'Tokens', slug: 'tokens'),
     ],
   ),
@@ -55,11 +57,16 @@ String _nav(String current) => nav.map((g) {
 }).join();
 
 /// The frame around one page: top bar, navigation, content column.
-String _frame(SheetData data, String current, String title, String main) =>
-    document(
-      data,
-      current == 'index' ? 'Acceptance' : '$title · Acceptance',
-      '''
+String _frame(
+  SheetData data,
+  String current,
+  String title,
+  String main, {
+  List<String> js = const [],
+}) => document(
+  data,
+  current == 'index' ? 'Acceptance' : '$title · Acceptance',
+  '''
 <div class="docs">
   <header class="dtop">
     <a class="brand" href="index.html"><img src="denial-mark.svg" alt="" width="28" height="28"><span>Acceptance</span></a>
@@ -70,15 +77,19 @@ String _frame(SheetData data, String current, String title, String main) =>
   <main class="dmain">$main
   ${footer(data)}</main>
 </div>''',
-      extraCss: ['docs.css'],
-      extraJs: ['docs.js'],
-    );
+  extraCss: ['docs.css'],
+  extraJs: ['docs.js', ...js],
+);
 
 /// A topic's page: its title and line, then its content without a card.
 /// [page] is the navigation's slug (the file name); the article keeps the
 /// topic's own id, which scripts look for (#token-ref).
-String topicPage(SheetData data, String page, Topic t) =>
-    _frame(data, page, t.title, '''
+String topicPage(
+  SheetData data,
+  String page,
+  Topic t, {
+  List<String> js = const [],
+}) => _frame(data, page, t.title, js: js, '''
 <article class="topic rc" id="${t.slug}"${t.attrs}>
   <header class="phead"><h1>${esc(t.title)}</h1><p>${t.said}</p></header>
   <div class="cbody">${t.body}</div>
@@ -114,11 +125,18 @@ Map<String, String> docsPages(SheetData data, String toolDir) {
     'rules': rulesTopic(data),
     'glass': compareTopic(data, toolDir),
     'components': componentsTopic(data),
+    'recents-load-strip': recentsLoadStripTopic(),
     'tokens': tokenTopic(),
   };
   return {
     'index.html': introPage(data),
     for (final e in topics.entries)
-      if (e.value != null) '${e.key}.html': topicPage(data, e.key, e.value!),
+      if (e.value != null)
+        '${e.key}.html': topicPage(
+          data,
+          e.key,
+          e.value!,
+          js: e.key == 'recents-load-strip' ? recentsLoadStripJs : const [],
+        ),
   };
 }

@@ -131,3 +131,7 @@
 .topic .lgrp { gap: 0; }
 .topic .lgrp .luse { line-height: var(--c-lh-small); }
 .topic .lmeta { margin: var(--c-2) 0 0; gap: 0; }
+
+/* A live Flutter view (Reference › Recents load strip): the column's width;
+   its height is its content's, set by Flutter. */
+.topic .fview { display: block; width: 100%; min-height: 1px; }

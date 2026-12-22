@@ -139,3 +139,9 @@ svg.spring text { fill: var(--ink3); font: 12px "Adwaita Sans", sans-serif; }
 .gsw.thfig .tsw i { height: auto; flex: 1; border-radius: 0; margin: 0; box-shadow: none; }
 .thfig .tsw { outline: 1px solid var(--hairline); outline-offset: -1px; }
 .sbars .bar { margin: 0; }
+/* Recents load strip pictures: names ink 3, values ink, red past the bad point. */
+.pstrip { font-size: 10px; line-height: 1.4; color: var(--ink3); text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pstrip b { font-weight: var(--regular); color: var(--ink); }
+.pstrip b.bad { color: #d2453b; }
+.pstrip b.warn { color: #c9a227; }
+.pstrip .fill { display: inline-block; padding: 4px 8px; border-radius: 12px; background: var(--tier2); }

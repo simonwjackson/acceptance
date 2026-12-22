@@ -48,6 +48,7 @@ void main(List<String> args) {
     'sheet.js',
     'tokens.js',
     'docs.js',
+    'recents-load-strip.js',
   ]) {
     File('$toolDir/assets/$asset').copySync('$output/$asset');
   }

@@ -31,10 +31,16 @@ jobs:
       - uses: dart-lang/setup-dart@v1
       - name: Check the page chrome's spacing scale
         run: tools/check-chrome.sh
+      # The gallery's web bundle is built on aka (Denial's Flutter fork is
+      # not on runners) and committed; fail when the source moved past it.
+      - name: Check the gallery bundle is current
+        run: tools/check-gallery-stamp.sh
       - name: Fetch the exports
         run: tools/fetch-data.sh in "$DATA_BASE"
       - name: Generate the page
         run: dart sheet/generate.dart in site "$DATA_BASE"
+      - name: Add the gallery's web bundle
+        run: cp -r sheet/flutter site/flutter
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

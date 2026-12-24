@@ -45,6 +45,18 @@
       # The apps' theme: denial-look's src/contributed.rs
       # (recompithecus/nutus), which a build copies over the fork's empty
       # one.
-      lib.denialLookThemes = ./rust/contributed.rs;
+      # A path of its own: a change elsewhere here does not rebuild the apps.
+      lib.denialLookThemes = builtins.path {
+        name = "contributed.rs";
+        path = ./rust/contributed.rs;
+      };
+
+      # The theme as data, for a Denial that reads theme packages: the folder
+      # to install as share/denial/themes/design-language. The shell and the
+      # apps take it before what is compiled in.
+      lib.themePackages.design-language = builtins.path {
+        name = "acceptance-theme-package";
+        path = ./themes/design-language;
+      };
     };
 }

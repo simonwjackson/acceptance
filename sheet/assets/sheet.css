@@ -90,6 +90,7 @@ html.paused .mover { animation-play-state: paused !important; }
 .verdict .who { color: var(--ink); font-weight: var(--medium); }
 .verdict.breaks p::before { content: "✕ "; color: var(--ink); }
 .verdict.keeps p::before { content: "✓ "; color: var(--ink3); }
+.verdict p.nopic::before { content: none; }
 
 .foot { display: flex; flex-direction: column; gap: var(--c-1); padding-block: var(--c-4) var(--c-5); color: var(--ink3); font-size: var(--caption); }
 .foot .k { color: var(--ink2); }

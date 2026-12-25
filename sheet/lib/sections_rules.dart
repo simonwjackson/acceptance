@@ -8,6 +8,7 @@ import 'data.dart';
 import 'html.dart';
 import 'rules_kit.dart';
 import 'sections_colour.dart' show chromaCap, overCap;
+import 'rules_form.dart' show offScaleWeights;
 import 'sections_form.dart' show weightsInUse;
 
 typedef Rule = ({
@@ -153,6 +154,19 @@ String _blue(SheetData data) {
 </div>''';
 }
 
+/// Why a broken rule shows no render: said plainly rather than left blank.
+String _noPicture(Rule rule, Json shell) {
+  if (rule.title == 'Don\'t use more than two weights') {
+    final off = offScaleWeights(shell)
+        .where((o) => !o.endsWith(' 300'))
+        .map((o) => o.split(' ').first);
+    return 'No picture: the other weights are in ${off.join(', ')}. '
+        'The sheet renders neither the lock nor a grouped notification, and '
+        'the surface goldens draw a test font that shows no weight.';
+  }
+  return 'No picture: no render of the sheet shows this.';
+}
+
 Topic rulesTopic(SheetData data) {
   final cards = rules.map((rule) {
     final verdicts = [SheetData.shown].map((id) {
@@ -166,6 +180,7 @@ Topic rulesTopic(SheetData data) {
 <div class="verdict ${keeps ? 'keeps' : 'breaks'}" data-theme="${esc(id)}">
 <p><span class="who">${keeps ? 'Keeps it' : 'Breaks it'}</span> ${esc(rule.detail(s, a))}</p>
 ${example == null ? '' : '<img class="example" src="${esc(data.base)}renders/$example.png" width="${n(num_(data.renderInfo(example)['width']))}" alt="${esc(rule.title)}: ${esc(themeName(id))}">'}
+${keeps || example != null ? '' : '<p class="fine nopic">${esc(_noPicture(rule, s))}</p>'}
 </div>''';
     }).join();
     return '<div class="rule"><h3>${esc(rule.title)}</h3><p class="small">${esc(rule.why)}</p>$verdicts</div>';

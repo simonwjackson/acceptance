@@ -60,6 +60,7 @@ Topic recentsLoadStripTopic() => (
   body:
       '''
 <h3>Playground</h3>
+<p class="fine webnote">On the web: drawn as on the phone; the strip uses no glass, blur or screen-relative placement. Only the Recents card around it is a stand-in.</p>
 <p>The shell’s own widget, live, under a stand-in Recents card. Adjust values under the stage changes what it shows; tap the strip to press it.</p>
 ${flutterView('rls-playground', 'stage-b', 'Recents load strip playground')}
 <h3>States</h3>

@@ -80,7 +80,7 @@ files dart2js cannot compile are replaced in the copy:
 | `theme/shell_font_catalog.dart` (stub) | the Fontconfig font list (dart:ffi); `normalizeShellFontFamilies` kept verbatim | no system fonts listed | font pickers |
 | `sdk.patch`, `widgets/window_backdrop_cache.dart` | `ImageFilter.glass`, `pushFrozenGlass` (fork engine) | no filter; children alone | frosted wallpaper under islands and panels |
 | `sdk.patch`, `widgets/window_plane.dart` | `pushWindowSurface` (fork engine) | children alone | window planes, app windows |
-| `sdk.patch`, `models/denial_window.dart`, `platform/denial_wire.dart`, `platform/wire_events.dart` | 64-bit integer limits | 2^53 - 1, JavaScript's largest exact int | window texture ids, wire sequence numbers |
+| a sed rule in `build-web.sh`, every SDK and plugin file | 64-bit integer literals (0x7fff…ff, 0x7fff…fe) | 2^53 - 1, JavaScript's largest exact int | window texture ids, wire sequence numbers |
 
 The guard: each stub's original has its sha256 in
 `web-shims/sdk/ORIGINALS.sha256`, and `sdk.patch` applies with no fuzz.

@@ -61,16 +61,21 @@ if ! (cd "$sdk_src" && sha256sum --quiet -c "$here/web-shims/sdk/ORIGINALS.sha25
   exit 1
 fi
 mkdir -p "$work/denial"
-rsync -a --delete --exclude .dart_tool --exclude build \
+rsync -a --checksum --delete --exclude .dart_tool --exclude build \
   "$denial/packages" "$denial/plugins" "$denial/protocol" "$work/denial/"
 (cd "$here/web-shims/sdk" && find . -name '*.dart' -exec cp {} "$work/denial/packages/denial_flutter_sdk/lib/src/{}" \;)
-# And sdk.patch over the SDK files that call the fork engine's own APIs or
-# write 64-bit literals; no fuzz, so a changed original stops the build.
-if ! patch -d "$work/denial" -p1 --fuzz=0 --no-backup-if-mismatch -s \
+# And sdk.patch over the SDK files that call the fork engine's own APIs;
+# no fuzz, so a changed original stops the build.
+if ! patch -d "$work/denial" -p1 --batch --fuzz=0 --no-backup-if-mismatch -s \
   < "$here/web-shims/sdk/sdk.patch"; then
   echo "build-web: FAIL, web-shims/sdk/sdk.patch no longer applies to $denial." >&2
   exit 1
 fi
+# 64-bit integer literals JavaScript cannot hold exactly, in any SDK or
+# plugin file: the largest exact ints instead (2^53 - 1, 2^53 - 2).
+grep -rlE "0x7ffffffffffffff[ef]" --include='*.dart' \
+  "$work/denial/packages/denial_flutter_sdk/lib" "$work/denial/plugins/denial_desktop/lib" \
+  | xargs -r sed -i -e 's/0x7fffffffffffffff/0x1fffffffffffff/g' -e 's/0x7ffffffffffffffe/0x1ffffffffffffe/g'
 copy="$work/denial"
 
 # 3. The build, against the copy's packages.

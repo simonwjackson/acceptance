@@ -23,7 +23,8 @@ on every push and daily.
 |---|---|---|
 | `dart/` | The shell's theme: a Denial plugin package, `AcceptanceTheme` provides `ShellThemeContribution` | the shell, as a plugin (mountainous `lib.localPlugins.acceptance`) |
 | `rust/contributed.rs` | The apps' theme: palettes, sizes, timing and the accent colours Settings offers | denial-look, copied over its empty `src/contributed.rs` (`lib.denialLookThemes`) |
-| `flake.nix` | Those two as data, no inputs | mountainous, the fork's UI sheet CI (`tools/ui-sheet/add-themes.sh`) |
+| `themes/design-language/` | The whole theme as a package: `theme.json` for the shell and the apps, and the icons (`ICONS-SOURCES.md`) | nothing: installed as `share/denial/themes/design-language` (`lib.themePackages.design-language`) |
+| `flake.nix` | Those as data, no inputs | mountainous, the fork's UI sheet CI (`tools/ui-sheet/add-themes.sh`) |
 
 Both keep the id `design-language`, the one `appearance.theme` has named since the theme was
 built into the forks. The forks need their theme layer: recompithecus/denial

@@ -1,0 +1,742 @@
+{
+  "format": 1,
+  "id": "design-language",
+  "name": "Acceptance",
+  "surfaces": "opaque",
+  "suggests": {
+    "accent": "#c7b7fa"
+  },
+  "shell": {
+    "fontFamily": "Adwaita Sans",
+    "colors": {
+      "light": {
+        "panelBackground": "#f5f5f9",
+        "panelBackgroundBottom": "#eeeef4",
+        "surfaceContainer": "#ebebf2",
+        "surfaceContainerHighest": "#dcdce6",
+        "textPrimary": "#1b1b21",
+        "panelText": "#1b1b21",
+        "textSecondary": "#45454f",
+        "textTertiary": "#686873",
+        "hairline": "#52686873",
+        "background": "#f5f5f9",
+        "surfaceContainerLow": "#ebebf2",
+        "surfaceContainerHigh": "#ebebf2",
+        "tileOff": "#ebebf2",
+        "chip": "#ebebf2",
+        "tileIcon": "#dcdce6",
+        "brightnessTrack": "#dcdce6",
+        "volumeTrack": "#dcdce6",
+        "wallpaperEffectTrack": "#dcdce6"
+      },
+      "dark": {
+        "panelBackground": "#14171d",
+        "panelBackgroundBottom": "#1b1f27",
+        "surfaceContainer": "#22262d",
+        "surfaceContainerHighest": "#343a45",
+        "textPrimary": "#f4eff4",
+        "panelText": "#f4eff4",
+        "textSecondary": "#cac4d0",
+        "textTertiary": "#a9a3af",
+        "hairline": "#3d938f99",
+        "hairlineSoft": "#26938f99",
+        "background": "#14171d",
+        "surfaceContainerLow": "#22262d",
+        "surfaceContainerHigh": "#22262d",
+        "tileOff": "#22262d",
+        "chip": "#22262d",
+        "tileIcon": "#343a45",
+        "brightnessTrack": "#343a45",
+        "volumeTrack": "#343a45",
+        "wallpaperEffectTrack": "#343a45"
+      }
+    },
+    "type": {
+      "touch": {
+        "display": {
+          "size": 34,
+          "weight": 500,
+          "height": 1.15
+        },
+        "heading": {
+          "size": 26,
+          "weight": 500,
+          "height": 1.25
+        },
+        "title": {
+          "size": 20,
+          "weight": 500,
+          "height": 1.25
+        },
+        "body": {
+          "size": 16,
+          "height": 1.3
+        },
+        "caption": {
+          "size": 14,
+          "height": 1.3
+        }
+      },
+      "pointer": {
+        "display": {
+          "size": 22,
+          "weight": 500,
+          "height": 1.15
+        },
+        "heading": {
+          "weight": 500,
+          "height": 1.25
+        },
+        "title": {
+          "weight": 500,
+          "height": 1.25
+        },
+        "body": {
+          "size": 12,
+          "height": 1.3
+        },
+        "caption": {
+          "size": 12,
+          "height": 1.3
+        }
+      },
+      "medium": 500,
+      "roles": {
+        "statusClock": {
+          "fontWeight": 500,
+          "fontFeatures": [
+            "tnum"
+          ]
+        },
+        "systemBarValue": {
+          "fontFamily": null,
+          "fontWeight": 500,
+          "letterSpacing": null,
+          "fontFeatures": [
+            "tnum"
+          ]
+        },
+        "systemBarCaption": {
+          "fontFamily": null,
+          "fontWeight": 400,
+          "letterSpacing": null
+        },
+        "shadeClock": {
+          "fontWeight": 400,
+          "letterSpacing": null,
+          "fontFeatures": [
+            "tnum"
+          ]
+        },
+        "shadeDate": {
+          "fontWeight": 400,
+          "letterSpacing": null
+        },
+        "lockDate": {
+          "fontWeight": 400,
+          "letterSpacing": null
+        },
+        "lockStatus": {
+          "fontWeight": 400,
+          "letterSpacing": null
+        },
+        "lockChip": {
+          "fontWeight": 500,
+          "letterSpacing": null
+        },
+        "cardTitle": {
+          "fontWeight": 500
+        }
+      }
+    },
+    "radii": {
+      "notification": 21,
+      "tile": 21,
+      "tileWide": 21,
+      "pointerShare": 0.5
+    },
+    "states": {
+      "opaqueTiers": true,
+      "inFlowOutlines": false,
+      "accentFills": false,
+      "pressTier": true,
+      "stateEchoes": false,
+      "highlightInset": {
+        "touch": 5.5,
+        "pointer": 3
+      }
+    },
+    "elevation": {
+      "shadow": {
+        "touch": {
+          "offset": {
+            "x": 0,
+            "y": 10
+          },
+          "blur": 34,
+          "alpha": 0.42
+        },
+        "pointer": {
+          "offset": {
+            "x": 0,
+            "y": 8
+          },
+          "blur": 26,
+          "alpha": 0.45
+        }
+      },
+      "inFlowShadows": false
+    },
+    "motion": {
+      "microIn": 80,
+      "microOut": 60,
+      "quick": 150,
+      "settle": 200,
+      "liquid": false,
+      "curves": {
+        "standard": [
+          0.215,
+          0.61,
+          0.355,
+          1
+        ],
+        "emphasized": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "decelerate": [
+          0.05,
+          0.7,
+          0.1,
+          1
+        ],
+        "accelerate": [
+          0.3,
+          0,
+          0.8,
+          0.15
+        ]
+      }
+    },
+    "shade": {
+      "tileRadius": 21,
+      "title": {
+        "fontWeight": 500,
+        "height": 1.25
+      },
+      "subtitle": {
+        "fontWeight": 400,
+        "height": 1.3
+      }
+    },
+    "accent": {
+      "contrast": 4.5
+    },
+    "closing": {
+      "words": true
+    },
+    "home": {
+      "label": {
+        "fontWeight": 400,
+        "height": 1.3
+      },
+      "drawer": {
+        "icon": 60,
+        "tileMaxWidth": 88,
+        "minColumns": 5,
+        "columnGap": 11,
+        "label": {
+          "fontFamily": null,
+          "fontFamilyFallback": [
+            "Ubuntu",
+            "Adwaita Sans",
+            "Cantarell",
+            "Noto Sans",
+            "DejaVu Sans",
+            "Liberation Sans",
+            "Source Han Sans CN",
+            "Noto Sans CJK SC"
+          ],
+          "fontSize": 14,
+          "fontWeight": 400,
+          "height": 1.3,
+          "letterSpacing": 0,
+          "leadingDistribution": null,
+          "fontFeatures": null,
+          "decoration": "none"
+        }
+      },
+      "folder": {
+        "margin": 22,
+        "gap": 11,
+        "titleHeight": 66,
+        "radius": 21,
+        "title": {
+          "fontSize": 20,
+          "fontWeight": 500,
+          "height": 1.25
+        },
+        "fill": "panel",
+        "edge": true,
+        "label": {
+          "fontFamily": null,
+          "fontFamilyFallback": null,
+          "fontSize": 14,
+          "fontWeight": 400,
+          "height": 1.3,
+          "letterSpacing": 0,
+          "leadingDistribution": null,
+          "fontFeatures": null,
+          "decoration": null
+        }
+      }
+    },
+    "lock": {
+      "glyphPlacement": "statusRow",
+      "glyph": 22,
+      "centredFace": {
+        "dateTop": 176,
+        "dateGap": 11,
+        "notesGap": 66,
+        "margin": 44,
+        "turnedNotesTop": 22,
+        "turnedSplit": true
+      },
+      "dateFromRole": true,
+      "faceScrim": 0.28,
+      "statusInFaceInk": true,
+      "notesOverrun": 88,
+      "notesFade": 44,
+      "notesGroups": null
+    },
+    "notifications": {
+      "horizontalMargin": 22,
+      "rowSpacing": 11,
+      "horizontalContentInset": 22,
+      "verticalContentInset": 22,
+      "leadingArtwork": 40,
+      "leadingGap": 16.5,
+      "groupHeaderFontSize": 14,
+      "groupHeaderWeight": 400,
+      "titleWeight": 500,
+      "titleHeight": 1.25,
+      "bodyFontSize": 16,
+      "bodyHeight": 1.3,
+      "copySpacing": 5.5,
+      "actionHeight": 44,
+      "actionMinimumWidth": 44,
+      "actionHorizontalInset": 0,
+      "actionSpacing": 22,
+      "actionFontSize": 16,
+      "actionWeight": 500,
+      "outline": false,
+      "fill": "tier1",
+      "bannerOutline": true,
+      "bannerMaxWidth": 560,
+      "listMaxWidth": 652,
+      "meta": "afterBody",
+      "bodyMaxLines": 3,
+      "bodySecondaryInk": true,
+      "actionStyle": "words",
+      "actionsAlwaysShown": true,
+      "grouping": "appGroup"
+    },
+    "recents": {
+      "load": "strip",
+      "cardLabel": null,
+      "cardFitsRoom": true,
+      "sampleBlend": 0
+    },
+    "components": {
+      "topBar": "strip",
+      "glyphs": "bare",
+      "keyboard": "flat"
+    }
+  },
+  "icons": {
+    "stroke": 1.75
+  },
+  "apps": {
+    "accent": {
+      "kind": "floor",
+      "ratio": 4.5
+    },
+    "accents": [
+      {
+        "color": "#C7B7FA",
+        "name": "Lavender"
+      },
+      {
+        "color": "#A9BFD8",
+        "name": "Mist"
+      },
+      {
+        "color": "#A9C8A2",
+        "name": "Sage"
+      },
+      {
+        "color": "#D8C39C",
+        "name": "Sand"
+      },
+      {
+        "color": "#E0AD9F",
+        "name": "Clay"
+      },
+      {
+        "color": "#E2ADC6",
+        "name": "Rose"
+      },
+      {
+        "color": "#D0BCFF",
+        "name": "Lavender, bright"
+      },
+      {
+        "color": "#8AB4F8",
+        "name": "Blue"
+      },
+      {
+        "color": "#5EC4C0",
+        "name": "Teal"
+      },
+      {
+        "color": "#8FD9A8",
+        "name": "Green"
+      },
+      {
+        "color": "#F2B35E",
+        "name": "Amber"
+      },
+      {
+        "color": "#F28AA8",
+        "name": "Rose, bright"
+      }
+    ],
+    "appTextRatio": 1.25,
+    "components": {
+      "glyphs": "bare"
+    },
+    "dark": {
+      "canvas": "#14171D",
+      "chipFloor": 0.5,
+      "control": "#343A45",
+      "edgeAlpha": 0.0,
+      "error": "#FF8A80",
+      "foreground": "#F4EFF4",
+      "glass": "#000000",
+      "groundFloor": 0.77,
+      "groupFloor": 0.3,
+      "islandEdgeAlpha": 0.0,
+      "islandFloor": 0.72,
+      "paneLift": 0.0,
+      "panel": "#1B1F27",
+      "raised": "#22262D",
+      "secondary": "#CAC4D0",
+      "separator": "#938F99",
+      "separatorAlpha": 0.24,
+      "shadowAlpha": 0.42,
+      "success": "#81C995",
+      "tertiary": "#A9A3AF"
+    },
+    "elevation": {
+      "floating": {
+        "alpha": 0.42,
+        "blur": {
+          "pointer": 23.11111,
+          "touch": 30.222221
+        },
+        "offset": {
+          "pointer": 7.111111,
+          "touch": 8.888889
+        }
+      },
+      "hairline": 0.8888889,
+      "islandShadow": false,
+      "rowDividers": false
+    },
+    "fonts": [
+      "Adwaita Sans",
+      "Inter",
+      "Noto Sans",
+      "DejaVu Sans"
+    ],
+    "light": {
+      "canvas": "#F5F5F9",
+      "chipFloor": 0.7,
+      "control": "#DCDCE6",
+      "edgeAlpha": 0.0,
+      "error": "#B3261E",
+      "foreground": "#1B1B21",
+      "glass": "#FFFFFF",
+      "groundFloor": 0.0,
+      "groupFloor": 0.5,
+      "islandEdgeAlpha": 0.0,
+      "islandFloor": 0.86,
+      "paneLift": 0.0,
+      "panel": "#EEEEF4",
+      "raised": "#EBEBF2",
+      "secondary": "#45454F",
+      "separator": "#686873",
+      "separatorAlpha": 0.32,
+      "shadowAlpha": 0.18,
+      "success": "#188038",
+      "tertiary": "#686873"
+    },
+    "parts": {
+      "action": {
+        "kind": "tier",
+        "tier": "control"
+      },
+      "label": {
+        "case": "sentence",
+        "ink": "tertiary",
+        "place": "above"
+      },
+      "mark": "foreground",
+      "own": {
+        "kind": "tier",
+        "tier": "control"
+      },
+      "place": {
+        "kind": "tier",
+        "tier": "control"
+      },
+      "roles": true,
+      "roundToggled": {
+        "alpha": 1,
+        "kind": "ink"
+      },
+      "secondary": "clear",
+      "toggled": {
+        "kind": "tier",
+        "tier": "control"
+      },
+      "unread": {
+        "alpha": 1,
+        "kind": "ink"
+      }
+    },
+    "pictureMark": {
+      "disc": {
+        "pointer": 17.777779,
+        "touch": 30.222221
+      },
+      "ground": {
+        "alpha": 0.77,
+        "kind": "dark",
+        "tier": "canvas"
+      }
+    },
+    "radii": {
+      "base": 18.666666,
+      "groupInset": 0.0,
+      "groupShare": 1.0,
+      "min": 3.0,
+      "nestedShare": 0.55,
+      "pointerShare": 0.5
+    },
+    "sizes": {
+      "bar": {
+        "pointer": 42.666668,
+        "touch": 78.22222
+      },
+      "chevron": {
+        "pointer": 11.52,
+        "touch": 17.92
+      },
+      "dot": {
+        "pointer": 12.444445,
+        "touch": 19.555555
+      },
+      "field": {
+        "pointer": 32.0,
+        "touch": 53.333332
+      },
+      "glyph": {
+        "pointer": 16.0,
+        "touch": 24.88889
+      },
+      "knob": {
+        "pointer": 12.444445,
+        "touch": 21.333334
+      },
+      "option": {
+        "pointer": 33.77778,
+        "touch": 64.0
+      },
+      "plate": 0.0,
+      "rail": {
+        "pointer": 3.5555556,
+        "touch": 5.3333335
+      },
+      "segment": {
+        "pointer": 28.444445,
+        "touch": 42.666668
+      },
+      "sliderHit": {
+        "pointer": 21.333334,
+        "touch": 42.666668
+      },
+      "switchHeight": {
+        "pointer": 17.777779,
+        "touch": 30.222221
+      },
+      "switchWidth": {
+        "pointer": 30.222221,
+        "touch": 51.555557
+      },
+      "target": {
+        "pointer": 28.444445,
+        "touch": 64.0
+      },
+      "thumb": {
+        "pointer": 14.222222,
+        "touch": 24.88889
+      }
+    },
+    "space": {
+      "edge": {
+        "pointer": 10.666667,
+        "touch": 19.555555
+      },
+      "edgeTight": {
+        "pointer": 5.3333335,
+        "touch": 9.777778
+      },
+      "gapControl": {
+        "pointer": 5.3333335,
+        "touch": 9.777778
+      },
+      "gapGlyph": {
+        "pointer": 8.0,
+        "touch": 14.666666
+      },
+      "gapLine": {
+        "pointer": 1.3333334,
+        "touch": 2.4444444
+      },
+      "groupGap": {
+        "pointer": 10.666667,
+        "touch": 19.555555
+      },
+      "gutter": {
+        "pointer": 10.6667,
+        "touch": 19.5556
+      },
+      "highlight": {
+        "pointer": 2.6666667,
+        "touch": 4.888889
+      },
+      "inset": {
+        "pointer": 10.666667,
+        "touch": 19.555555
+      },
+      "insetY": {
+        "pointer": 10.666667,
+        "touch": 19.555555
+      },
+      "labelAbove": {
+        "pointer": 21.333334,
+        "touch": 39.11111
+      },
+      "labelBelow": {
+        "pointer": 5.3333335,
+        "touch": 9.777778
+      },
+      "narrow": {
+        "pointer": 320.0,
+        "touch": 355.55554
+      },
+      "pageTop": {
+        "pointer": 5.3333335,
+        "touch": 9.777778
+      },
+      "panelPad": {
+        "pointer": 5.3333335,
+        "touch": 9.777778
+      },
+      "rowFloor": {
+        "pointer": 39.11111,
+        "touch": 69.333336
+      }
+    },
+    "states": {
+      "control": {
+        "kind": "tier",
+        "tier": "control"
+      },
+      "disabled": 0.5,
+      "hover": {
+        "alpha": 0.05,
+        "kind": "ink"
+      },
+      "picked": {
+        "kind": "tier",
+        "tier": "control"
+      },
+      "pressed": {
+        "kind": "tier",
+        "tier": "control"
+      },
+      "quantity": "secondary",
+      "segmentTrack": "clear",
+      "selected": {
+        "kind": "tier",
+        "tier": "control"
+      },
+      "veil": {
+        "alpha": 0.16,
+        "kind": "ink"
+      }
+    },
+    "timing": {
+      "arrive": 90,
+      "arriveRise": 0.0,
+      "arriveStep": 0,
+      "control": {
+        "damping": 44.0,
+        "stiffness": 520.0
+      },
+      "dim": 150,
+      "dimAlpha": 0.28,
+      "fade": 150,
+      "launch": 0,
+      "launchDelay": 0,
+      "launchRise": 0.0,
+      "launchStep": 0,
+      "out": 60,
+      "pressHold": 90,
+      "quick": 150,
+      "settle": 200,
+      "slide": 300
+    },
+    "typeScale": {
+      "body": {
+        "pointer": 10.666667,
+        "touch": 14.222222
+      },
+      "caption": {
+        "pointer": 10.666667,
+        "touch": 12.444445
+      },
+      "display": {
+        "pointer": 19.555555,
+        "touch": 30.222221
+      },
+      "heading": {
+        "pointer": 15.111111,
+        "touch": 23.11111
+      },
+      "title": {
+        "pointer": 12.444445,
+        "touch": 17.777779
+      }
+    },
+    "weights": {
+      "medium": 500.0,
+      "regular": 400.0,
+      "strong": 500.0
+    }
+  }
+}

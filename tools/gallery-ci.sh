@@ -32,7 +32,8 @@ fw="$tmp/flutter"
 if [ "$(git -C "$fw" rev-parse HEAD 2>/dev/null)" != "$flutter_rev" ]; then
   rm -rf "$fw"
   git init -q "$fw"
-  git -C "$fw" fetch -q --depth 1 "$flutter_url" "$flutter_rev"
+  git -C "$fw" remote add origin "$flutter_url"
+  git -C "$fw" fetch -q --depth 1 origin "$flutter_rev"
   git -C "$fw" checkout -q FETCH_HEAD
 fi
 git -C "$fw" tag -f "$flutter_version" >/dev/null

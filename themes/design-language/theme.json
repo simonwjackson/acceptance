@@ -367,6 +367,7 @@
       "dashboardAtTime": true
     },
     "components": {
+      "topBar": "strip",
       "glyphs": "bare",
       "keyboard": "flat"
     }

@@ -133,7 +133,7 @@ Map<String, String> docsPages(SheetData data, String toolDir) {
     'rules': rulesTopic(data),
     'glass': compareTopic(data, toolDir),
     'components': componentsTopic(data),
-    'app-menu': appMenuTopic(),
+    'app-menu': appMenuTopic(data),
     'notification-card': notificationCardTopic(dl),
     'recents-load-strip': recentsLoadStripTopic(),
     'tokens': tokenTopic(),

@@ -75,7 +75,7 @@ String _matrix(Dl dl, String scheme) {
 <tr><th>Contrast, ${scheme == 'dark' ? 'dark' : 'light'}</th><th>Ground</th><th>Tier 1</th><th>Tier 2</th><th>Panel</th></tr>
 $rows
 <tr><td><i class="dot" style="background:${you['onAccent']}"></i>Knob on accent</td><td colspan="4">${n1(num_(you['onAccentContrast']))} (${you['onAccent']})</td></tr>
-<tr><td><i class="dot" style="background:#d2453b"></i>White on destructive</td><td colspan="4">${contrast(Rgba.hex('#ffffff'), Rgba.hex('#d2453b')).toStringAsFixed(1)} on ${unexported('#d2453b')}</td></tr>
+<tr><td><i class="dot" style="background:${dl.data.destructive}"></i>White on destructive</td><td colspan="4">${contrast(Rgba.hex('#ffffff'), Rgba.hex(dl.data.destructive)).toStringAsFixed(1)} on ${dl.data.destructive}</td></tr>
 </table></div>''';
 }
 

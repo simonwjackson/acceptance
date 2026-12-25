@@ -2,6 +2,7 @@
 // Denial's own HomeAppMenuLayer compiled for the web (gallery/), live on a
 // stand-in home: a Playground, the fixed states, Do / Avoid and the tokens
 // it reads.
+import 'data.dart';
 import 'html.dart';
 import 'rules_gallery.dart';
 import 'rules_kit.dart';
@@ -64,7 +65,7 @@ String _tokens() {
 }
 
 /// The App menu's page.
-Topic appMenuTopic() => (
+Topic appMenuTopic(SheetData data) => (
   number: '',
   slug: 'app-menu',
   wide: true,
@@ -74,6 +75,7 @@ Topic appMenuTopic() => (
   body:
       '''
 <h3>Playground</h3>
+<p class="fine webnote">On the web: the island is its flat panel colour; on the phone it is frosted wallpaper (the web has no backdrop blur).</p>
 <p>The shell’s own menu, live, on a stand-in home. Tap Firefox to let go of it or hold it again; Adjust values under the stage changes the app.</p>
 ${flutterView('am-playground', 'app-menu-stage', 'App menu playground')}
 <h3>States</h3>
@@ -81,5 +83,5 @@ ${flutterView('am-states', 'app-menu-states', 'App menu states')}
 <h3>Do / Avoid</h3>
 ${_rules()}
 ${_tokens()}
-<p class="fine">Acceptance sets none of these yet: they are Denial’s (ShellHoldMenuTokens), not in the exports. The armed Uninstall’s red, #d2453b, is the shell’s AppMenuStyle.destructive and has no token. Rows read the panel ink (colors.raw.panelText) and the hairline; on the phone the island is frosted wallpaper, here its flat panel colour (no backdrop on the web).</p>''',
+<p class="fine">Acceptance sets none of these yet: they are Denial’s (ShellHoldMenuTokens), not in the exports. The armed Uninstall’s red, ${data.destructive}, is the shell’s AppMenuStyle.destructive (shell.destructive in the exports), not a theme token. Rows read the panel ink (colors.raw.panelText) and the hairline.</p>''',
 );

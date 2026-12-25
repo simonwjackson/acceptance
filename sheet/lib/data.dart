@@ -66,6 +66,16 @@ class SheetData {
 
   Json get user => obj(shell['user']);
 
+  /// The shell's own colour for a destructive action (the armed Uninstall),
+  /// which no theme token holds: exported from AppMenuStyle.destructive.
+  String get destructive {
+    final hex = obj(shell['shell'])['destructive'];
+    if (hex is! String) {
+      throw StateError('shell-tokens.json has no shell.destructive');
+    }
+    return hex;
+  }
+
   /// The renders of [component], by theme then appearance.
   String? render(String component, String theme, String appearance) {
     final name = '$component--$theme--$appearance';

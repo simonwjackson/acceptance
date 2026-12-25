@@ -154,3 +154,18 @@ svg.spring text { fill: var(--ink3); font: 12px "Adwaita Sans", sans-serif; }
 .pmenu .isl i.acc { background: var(--accent); }
 .pmenu .isl b { display: block; width: 44px; height: 1px; background: var(--hairline); }
 .pmenu .ico { width: 14px; height: 14px; border-radius: 4px; background: var(--ink2); }
+/* Notification card pictures: cards of words, a group's head, a cross. */
+.pnote { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 100%; height: 100%; }
+.pnote .c { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 6px 7px; background: var(--tier2); border-radius: 7px; }
+.pnote b { display: block; width: 40%; height: 4px; border-radius: 2px; background: var(--ink); }
+.pnote i { display: block; width: 75%; height: 3px; border-radius: 2px; background: var(--ink3); }
+.pnote .w { display: flex; gap: 6px; margin-top: 3px; }
+.pnote .w b, .pnote .w i { width: 14px; height: 4px; }
+.pnote .w i { background: var(--ink2); }
+.pnote .w u { display: block; width: 22px; height: 9px; border-radius: 5px; background: var(--accent); }
+.pnote .h { display: flex; align-items: center; gap: 4px; }
+.pnote .h em { width: 6px; height: 6px; border-radius: 2px; background: var(--ink2); }
+.pnote .h i { width: 20px; }
+.pnote .h .end { width: 14px; margin-left: auto; background: var(--ink2); }
+.pnote hr { width: 100%; height: 1px; margin: 1px 0; border: 0; background: var(--hairline); }
+.pnote s { position: absolute; top: 1px; right: 6px; font-size: 11px; line-height: 1.2; text-decoration: none; color: var(--ink2); }

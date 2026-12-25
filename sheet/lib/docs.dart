@@ -12,6 +12,7 @@ import 'rules_form.dart';
 import 'rules_gallery.dart';
 import 'rules_kit.dart';
 import 'rules_more.dart';
+import 'rules_notification.dart';
 import 'rules_recents.dart';
 import 'sections_components.dart';
 import 'sections_rules.dart';
@@ -47,6 +48,7 @@ const List<(String, List<NavItem>)> nav = [
     [
       (title: 'Components', slug: 'components'),
       (title: 'App menu', slug: 'app-menu'),
+      (title: 'Notification card', slug: 'notification-card'),
       (title: 'Recents load strip', slug: 'recents-load-strip'),
       (title: 'Tokens', slug: 'tokens'),
     ],
@@ -132,6 +134,7 @@ Map<String, String> docsPages(SheetData data, String toolDir) {
     'glass': compareTopic(data, toolDir),
     'components': componentsTopic(data),
     'app-menu': appMenuTopic(),
+    'notification-card': notificationCardTopic(dl),
     'recents-load-strip': recentsLoadStripTopic(),
     'tokens': tokenTopic(),
   };
@@ -149,4 +152,8 @@ Map<String, String> docsPages(SheetData data, String toolDir) {
 }
 
 /// The pages with live components (gallery/): they load Flutter.
-const Set<String> _live = {'app-menu', 'recents-load-strip'};
+const Set<String> _live = {
+  'app-menu',
+  'notification-card',
+  'recents-load-strip',
+};

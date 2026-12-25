@@ -285,6 +285,34 @@ class ToolPress extends StatelessWidget {
   );
 }
 
+/// A tool action in words, one ink up from the labels: something to press
+/// now, not a value to set.
+class ToolAction extends StatelessWidget {
+  const ToolAction({super.key, required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    child: ToolPress(
+      onPressed: onPressed,
+      builder: (context, focused) => toolFocusRing(
+        context,
+        focused,
+        SizedBox(
+          height: 32,
+          child: Align(
+            widthFactor: 1,
+            child: Text(label, style: ToolStyle.of(context).value),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 /// The focus ring tool chrome draws: 1 px of ink around [child].
 Widget toolFocusRing(BuildContext context, bool focused, Widget child) =>
     DecoratedBox(

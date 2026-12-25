@@ -14,6 +14,9 @@ import 'package:flutter/widgets.dart';
 
 import '../components/app_menu/app_menu_stage.dart';
 import '../components/app_menu/app_menu_states.dart';
+import '../components/notification_card/notification_banner_stage.dart';
+import '../components/notification_card/notification_stage.dart';
+import '../components/notification_card/notification_states.dart';
 import '../components/recents_load_strip_page.dart';
 import '../components/recents_load_strip_playground.dart';
 import '../components/recents_load_strip_stage.dart';
@@ -95,9 +98,11 @@ class _EmbeddedComponent extends StatelessWidget {
     valueListenable: pageBrightness,
     builder: (context, brightness, _) {
       final theme = acceptanceTheme(brightness);
-      // The shell's strings (the hold menu's rows), in English.
+      // The shell's strings (the hold menu's rows) in English, and its times
+      // as asama's setting writes them (4:59 PM).
       return DenialLocalizationScope(
         locale: const Locale('en'),
+        twentyFourHourClock: false,
         child: Directionality(
           textDirection: TextDirection.ltr,
           child: ShellTheme(
@@ -115,6 +120,10 @@ class _EmbeddedComponent extends StatelessWidget {
                     'stage-b' => const RecentsLoadStripStage(),
                     'app-menu-stage' => const AppMenuStage(),
                     'app-menu-states' => const AppMenuStates(),
+                    'notification-stage' => const NotificationStage(),
+                    'notification-banner-stage' =>
+                      const NotificationBannerStage(),
+                    'notification-states' => const NotificationStates(),
                     _ => const RecentsLoadStripPlayground(),
                   },
                 ),

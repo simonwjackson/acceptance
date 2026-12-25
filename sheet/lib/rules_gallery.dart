@@ -12,4 +12,4 @@ const List<String> galleryJs = [
 /// The host of one Flutter view: [component] names what it shows
 /// (gallery/lib/embed/embed_app.dart); the view is its content's height.
 String flutterView(String id, String component, String label) =>
-    '<div class="fview" id="$id" data-component="$component" role="group" aria-label=""></div>';
+    '<div class="fview" id="$id" data-component="$component" role="group" aria-label="${esc(label)}"></div>';

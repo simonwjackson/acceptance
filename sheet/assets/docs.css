@@ -138,3 +138,7 @@
 /* A live Flutter view (Reference › Recents load strip): the column's width;
    its height is its content's, set by Flutter. */
 .topic .fview { display: block; width: 100%; min-height: 1px; }
+/* Flutter takes every touch by default, so a finger on a tall stage could not
+   scroll the page. The page keeps up and down; taps and sideways swipes are
+   the view's. */
+.topic .fview flutter-view { touch-action: pan-y !important; }

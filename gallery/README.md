@@ -3,7 +3,8 @@
 The docs site's live components are the shell's real Flutter widgets,
 compiled for the web, in this repository's theme (`dart/`, `acceptanceTokens`)
 with Simon's asama settings (accent #D0BCFF, roundness 1.2, transparency
-off). Pages: Reference › App menu (`app-menu.html`) and Recents load strip
+off). Pages: Reference › App menu (`app-menu.html`), Notification card
+(`notification-card.html`) and Recents load strip
 (`recents-load-strip.html`).
 Nothing here copies a widget: components import `package:denial_desktop/src/...`
 from a Denial checkout and pass their states in directly.
@@ -18,6 +19,7 @@ from a Denial checkout and pass their states in directly.
 | `lib/gallery/stage.dart` | `GalleryStage`: every Playground (pattern B): the widget on a framed stage, values behind one folded "Adjust values" |
 | `lib/gallery/tool_controls.dart` | Tool chrome for stages: compact sliders and checks, deliberately not Acceptance components (keys: arrows, Home/End after a click; Space/Enter; a focus ring only while keys are in use) |
 | `lib/components/app_menu/` | `app-menu-stage`, `app-menu-states`: Denial's `HomeAppMenuLayer` on a stand-in home, driven like the fork's own test scene (`surface_scenes.dart`, `_hold`); `app_menu_fakes.dart` stands in for home's interactions and the services the rows reach |
+| `lib/components/notification_card/` | `notification-stage`, `notification-banner-stage`, `notification-states`: Denial's `MobileNotificationHistory`, `MobileNotificationBannerView`, `MobileNotificationCard` and `MobileNotificationAppGroup`. The first two run on the shell's own notification controller; `notification_fakes.dart` stands in for deniald (it closes what is cleared, and what an action ran on), the shade and the icon lookup; `notification_notes.dart` holds the made-up messages; `phone_screen.dart` draws the phone's edges |
 | `lib/components/recents_load_strip_stage.dart` | `stage-b`: the strip under a stand-in Recents card, values behind "Adjust values" |
 | `lib/components/recents_load_strip_page.dart` | `states`: calm, busy, no GPU share, narrow |
 | `lib/components/recents_load_strip_playground.dart`, `lib/gallery/knobs.dart` | The first playground (standalone page only) |

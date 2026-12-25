@@ -341,7 +341,8 @@
       "bodySecondaryInk": true,
       "actionStyle": "words",
       "actionsAlwaysShown": true,
-      "grouping": "appGroup"
+      "grouping": "appGroup",
+      "themeCorners": true
     },
     "recents": {
       "load": "strip",
@@ -349,8 +350,23 @@
       "cardFitsRoom": true,
       "sampleBlend": 0
     },
+    "topBar": {
+      "style": "line",
+      "item": 24,
+      "itemInset": 9,
+      "itemGap": 6,
+      "edgeInset": 6,
+      "groupGap": 18,
+      "glyph": 16,
+      "trayIcon": 16,
+      "songWidth": 240,
+      "menuWidth": 240,
+      "menuRow": 36,
+      "menuInset": 6,
+      "menuGap": 6,
+      "dashboardAtTime": true
+    },
     "components": {
-      "topBar": "strip",
       "glyphs": "bare",
       "keyboard": "flat"
     }

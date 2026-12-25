@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# check-gallery-stamp.sh: fails when the committed web bundle
+# check-gallery-stamp.sh: fails when the committed fallback bundle
 # (sheet/flutter/) was built from other gallery source than this checkout
-# has, so a stale bundle never ships silently. Rebuild on aka:
-# gallery/build-web.sh <denial checkout>, then commit sheet/flutter/.
+# has. tools/gallery-ci.sh uses it to say so when the site falls back to
+# that bundle; it gates nothing. Refresh it on aka: gallery/build-web.sh
+# <denial checkout>, then commit sheet/flutter/.
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 stamp="$here/sheet/flutter/STAMP.json"

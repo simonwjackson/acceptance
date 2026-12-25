@@ -29,25 +29,36 @@ from a Denial checkout and pass their states in directly.
 
 ## Build and publish
 
-GitHub runners cannot get Denial's Flutter fork kit, so the bundle is built
-on aka and committed:
+Every Sheet run (pages.yml: a push to main, the Denial fork's
+`denial-sheet-published` dispatch, the daily schedule) builds the bundle
+itself with `tools/gallery-ci.sh`, so a theme change or a new fork tag
+reaches the site by itself. It needs no kit: the fork framework
+(denialwm/flutter, public) at the revision `sheet/flutter/STAMP.json` names,
+with upstream's web engine for that engine revision. It tries the newest
+`integration/*` tag of recompithecus/denial, then the tag in the stamp. The
+CI bundle carries CanvasKit, so the site serves it. About 80 s on a runner.
+
+When neither tag builds, the site still publishes, with the committed bundle
+(`sheet/flutter/`), and the run carries a warning for each failed tag and a
+summary that says the site's gallery is stale. Nothing about the gallery
+fails the run. `tools/check-gallery-stamp.sh` says whether the committed
+bundle matches the checkout; it no longer gates anything.
+
+The committed bundle is only that fallback. Refresh it on aka when the
+warnings show (it takes CanvasKit from Flutter's CDN, to keep git small):
 
 ```sh
-git clone --depth 1 --branch integration/2026-12-21-890efe4587cb \
-  https://github.com/recompithecus/denial.git ~/scratch/denial-gallery
-gallery/build-web.sh ~/scratch/denial-gallery     # on aka; ~/hnfi/kit by default
-git add gallery sheet/flutter && git commit
+git clone --depth 1 --branch <newest integration tag> \
+  https://github.com/recompithecus/denial.git ~/build/acceptance-gallery/denial
+~/build/slot.sh gallery/build-web.sh ~/build/acceptance-gallery/denial   # ~/hnfi/kit by default
+git add sheet/flutter && git commit
 ```
 
-`sheet/flutter/STAMP.json` records the source hash, source commit, fork tag
-and commit, framework and engine revisions and the shim's hash. CI
-(`tools/check-gallery-stamp.sh` in pages.yml) fails when gallery/, dart/lib
-or dart/pubspec.yaml changed after the stamp; pages.yml copies
-`sheet/flutter` to the site's `flutter/`. Built against the fork tag
-**integration/2026-12-21-890efe4587cb** (see the stamp for the current one).
+The stamp records the source hash, source commit, fork tag and commit,
+framework and engine revisions and the shims' hash.
 
-The bundle leaves out CanvasKit (Flutter's CDN serves it for the engine
-revision) and the SDK's wallpapers and cursors (the gallery draws neither).
+The bundle leaves out the SDK's wallpapers and cursors (the gallery draws
+neither).
 
 Embedding (`sheet/assets/gallery.js`, hosts from `sheet/lib/rules_gallery.dart`): `flutter.js` with
 `multiViewEnabled`; `app.addView({hostElement, initialData: {component},

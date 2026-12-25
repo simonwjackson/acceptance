@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # build-web.sh DENIAL [KIT]: builds the gallery for the web with Denial's
-# Flutter fork and writes the docs site's bundle into ../sheet/flutter/,
-# with STAMP.json. Run it on aka (GitHub runners cannot get the fork kit);
-# commit sheet/flutter/ with the source it was built from.
+# Flutter fork and writes the docs site's bundle, with STAMP.json, into
+# $GALLERY_OUT (default ../sheet/flutter/, the committed fallback).
+#
+# Two places run it. pages.yml, on every run, with GALLERY_FLUTTER set to a
+# checkout of the fork framework (tools/gallery-ci.sh); and aka, by hand,
+# to refresh the committed fallback, from Denial's kit.
+# GALLERY_CANVASKIT=1 keeps CanvasKit in the bundle (the site serves it);
+# without it the page takes it from Flutter's CDN.
 #
 # DENIAL: a checkout of recompithecus/denial at an integration tag.
 # KIT: Denial's Flutter kit (default ~/hnfi/kit). It is copied, never
@@ -17,38 +22,53 @@ kit=${2:-$HOME/hnfi/kit}
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/.." && pwd)
 work=${GALLERY_WORK:-$HOME/scratch/acceptance-gallery}
-out="$repo/sheet/flutter"
+out=${GALLERY_OUT:-$repo/sheet/flutter}
 mkdir -p "$work/tmp"
 export TMPDIR="$work/tmp" FLUTTER_SUPPRESS_ANALYTICS=true CI=true
-export PUB_CACHE=${PUB_CACHE:-$HOME/work/denial-075/pub-cache}
+[ -n "${GALLERY_FLUTTER:-}" ] || export PUB_CACHE=${PUB_CACHE:-$HOME/work/denial-075/pub-cache}
 
 tag=$(git -C "$denial" describe --tags --exact-match HEAD 2>/dev/null || echo none)
 fork_commit=$(git -C "$denial" rev-parse HEAD)
 
-# 1. The kit copy, with the web shim, rebuilt when the kit or shim changes.
+# 1. The framework, with the web shim: a framework checkout (CI), or a copy
+# of the kit rebuilt when the kit or shim changes (aka).
 shim_hash=$(cd "$here/web-shims" && find . -type f | LC_ALL=C sort | xargs cat | sha256sum | cut -d' ' -f1)
 kit_shim=$(cat "$here"/web-shims/*.patch | sha256sum | cut -d' ' -f1)
-kit_id="$(cat "$kit/flutter/bin/cache/flutter.version.json" | sha256sum | cut -d' ' -f1)-$kit_shim"
-if [ "$(cat "$work/kit.id" 2>/dev/null)" != "$kit_id" ]; then
-  rm -rf "$work/kit"
-  cp -a "$kit/." "$work/kit/"
-  for p in "$here"/web-shims/*.patch; do
-    patch -d "$work/kit/flutter" -p1 --no-backup-if-mismatch < "$p"
-  done
-  echo "$kit_id" > "$work/kit.id"
+if [ -n "${GALLERY_FLUTTER:-}" ]; then
+  root=$(cd "$GALLERY_FLUTTER" && pwd)
+  if [ "$(cat "$root/.gallery-shim" 2>/dev/null)" != "$kit_shim" ]; then
+    git -C "$root" checkout -q -- packages/flutter
+    for p in "$here"/web-shims/*.patch; do
+      patch -d "$root" -p1 --batch --no-backup-if-mismatch -s < "$p"
+    done
+    echo "$kit_shim" > "$root/.gallery-shim"
+  fi
+  fl() { "$root/bin/flutter" "$@"; }
+  export FLUTTER_ROOT="$root"
+  fl precache --web >/dev/null
+else
+  kit_id="$(cat "$kit/flutter/bin/cache/flutter.version.json" | sha256sum | cut -d' ' -f1)-$kit_shim"
+  if [ "$(cat "$work/kit.id" 2>/dev/null)" != "$kit_id" ]; then
+    rm -rf "$work/kit"
+    cp -a "$kit/." "$work/kit/"
+    for p in "$here"/web-shims/*.patch; do
+      patch -d "$work/kit/flutter" -p1 --no-backup-if-mismatch < "$p"
+    done
+    echo "$kit_id" > "$work/kit.id"
+  fi
+  root="$work/kit/flutter"
+  fl() {
+    "$root/bin/cache/dart-sdk/bin/dart" \
+      --packages="$root/packages/flutter_tools/.dart_tool/package_config.json" \
+      "$root/bin/cache/flutter_tools.snapshot" "$@"
+  }
+  unzip_bin=$(nix build --no-link --print-out-paths nixpkgs#unzip)/bin
+  export PATH="$unzip_bin:$PATH" FLUTTER_ROOT="$root"
+  fl precache --web >/dev/null
+  # Upstream's impellerc does not run on NixOS: the kit's own.
+  art="$root/bin/cache/artifacts/engine/linux-x64"
+  ln -sf "$work/kit/engine/out/denial_host_release/impellerc" "$art/impellerc"
 fi
-root="$work/kit/flutter"
-fl() {
-  "$root/bin/cache/dart-sdk/bin/dart" \
-    --packages="$root/packages/flutter_tools/.dart_tool/package_config.json" \
-    "$root/bin/cache/flutter_tools.snapshot" "$@"
-}
-unzip_bin=$(nix build --no-link --print-out-paths nixpkgs#unzip)/bin
-export PATH="$unzip_bin:$PATH" FLUTTER_ROOT="$root"
-fl precache --web >/dev/null
-# Upstream's impellerc does not run on NixOS: the kit's own.
-art="$root/bin/cache/artifacts/engine/linux-x64"
-ln -sf "$work/kit/engine/out/denial_host_release/impellerc" "$art/impellerc"
 
 # 2. The checkout's packages, copied, with the SDK's web shims over the
 # files that need dart:ffi. Each shim stands for one original whose hash
@@ -93,12 +113,23 @@ fl pub get >/dev/null
 # font-subset does not run either: the full icon font ships.
 fl build web --release --no-wasm-dry-run --no-tree-shake-icons
 
-# 4. The bundle: no CanvasKit (Flutter's CDN serves it for this engine
-# revision), and none of the SDK's assets the gallery never draws.
+# 4. The bundle, without the SDK's assets the gallery never draws. CanvasKit
+# only with GALLERY_CANVASKIT=1, and then only the two builds a browser
+# picks (canvaskit/ and canvaskit/chromium/); else Flutter's CDN serves it.
 rm -rf "$out"
 mkdir -p "$out"
 cp -a build/web/. "$out/"
-rm -rf "$out/canvaskit" "$out/index.html" "$out/flutter_bootstrap.js" \
+if [ "${GALLERY_CANVASKIT:-0}" = 1 ]; then
+  find "$out/canvaskit" -mindepth 1 -maxdepth 1 \
+    ! -name 'canvaskit.js' ! -name 'canvaskit.wasm' ! -name chromium -exec rm -rf {} +
+  find "$out/canvaskit/chromium" -mindepth 1 \
+    ! -name 'canvaskit.js' ! -name 'canvaskit.wasm' -exec rm -rf {} +
+  canvaskit='window._galleryCanvasKit = "flutter/canvaskit/";'
+else
+  rm -rf "$out/canvaskit"
+  canvaskit=''
+fi
+rm -rf "$out/index.html" "$out/flutter_bootstrap.js" \
   "$out/flutter_service_worker.js" "$out/manifest.json" "$out/icons" \
   "$out/favicon.png" "$out/flutter.js.map" \
   "$out/assets/packages/denial_flutter_sdk/assets/wallpapers" \
@@ -106,6 +137,7 @@ rm -rf "$out/canvaskit" "$out/index.html" "$out/flutter_bootstrap.js" \
 {
   echo 'if (!window._flutter) { window._flutter = {}; }'
   grep -o '_flutter.buildConfig = [^;]*;' build/web/flutter_bootstrap.js
+  echo "$canvaskit"
 } > "$out/build-config.js"
 versions="$root/bin/cache/flutter.version.json"
 v() { sed -n "s/.*\"$1\": *\"\([^\"]*\)\".*/\1/p" "$versions"; }

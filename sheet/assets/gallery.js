@@ -16,8 +16,12 @@
   if (!window._flutter || !_flutter.loader) return;
   const base = 'flutter/';
   _flutter.loader.load({
-    // CanvasKit comes from Flutter's CDN for the bundle's engine revision.
-    config: { entrypointBaseUrl: base, assetBase: base },
+    // CanvasKit from the site when the bundle carries it (build-config.js
+    // sets window._galleryCanvasKit), else from Flutter's CDN.
+    config: Object.assign(
+      { entrypointBaseUrl: base, assetBase: base },
+      window._galleryCanvasKit ? { canvasKitBaseUrl: window._galleryCanvasKit } : {},
+    ),
     onEntrypointLoaded: async (engineInitializer) => {
       const engine = await engineInitializer.initializeEngine({
         multiViewEnabled: true,

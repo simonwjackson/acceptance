@@ -52,6 +52,24 @@ void main() {
     }
   }
 
+  // What plugins show as on, beside Do Not Disturb: words, then glyphs.
+  for (final (screen, width) in [('monitor', 1920.0), ('phone', 540.0)]) {
+    testWidgets('marks $screen', (tester) async {
+      await pumpBar(
+        tester,
+        Size(width, 300),
+        facts: barStates['on']!,
+        tokens: acceptanceTokens,
+        roundness: 1.2,
+        marks: barMarks,
+      );
+      await expectLater(
+        find.byKey(barBoard),
+        matchesGoldenFile('goldens/acceptance/bar-marks-$screen.png'),
+      );
+    });
+  }
+
   testWidgets('left edge', (tester) async {
     await pumpBar(
       tester,

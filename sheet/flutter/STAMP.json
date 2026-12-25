@@ -1,12 +1,12 @@
 {
-  "sourceHash": "77d7833cee1edce4ae05f743ac17c71e43e5bd255058dbec08618fd643343868",
-  "sourceCommit": "b1dd47d83b1df693baf200c40aea206043d69d46+changes",
-  "forkTag": "integration/2026-12-21-890efe4587cb",
-  "forkCommit": "890efe4587cb0899596d0d70ce67e65949b4bc9e",
+  "sourceHash": "16dd619ac681f841b9f5679a3f3e93465b6db80f7b7d3ae9c2be418f941c4a62",
+  "sourceCommit": "06475a10b960b9312b1e2102e59ba4a3975b90d4+changes",
+  "forkTag": "integration/2026-12-24-07c55e501711",
+  "forkCommit": "07c55e5017116a5bd3515e520b718a2f1f6b6cae",
   "frameworkRevision": "166b273c3001a6a4debfdb305c083b7a1e9a0732",
   "frameworkRepository": "https://github.com/denialwm/flutter.git",
   "engineRevision": "95122026668d749d712dbdb069255e7385e5029f",
   "dartSdkVersion": "3.14.3",
-  "webShim": "7731736a6f748177fa0a4dd8214a7a29aeec4029580061f057f7fbfd73f91642",
-  "built": "2026-12-22T05:42:30Z on aka"
+  "webShim": "ca53390d930c1ce9ce33ef23305f90ba6bad52785cb7fadb8ea0fc4aa3f420f9",
+  "built": "2026-12-25T07:11:09Z on aka"
 }

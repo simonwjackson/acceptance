@@ -52,6 +52,14 @@ void main() {
     ], isEmpty);
   });
 
+  test('a shell from before topBar.style still finds its strip', () {
+    // It knows only components.topBar, and draws Denial's cards without it.
+    // A newer one reads topBar.style and lets the old name be.
+    final shell = file['shell']! as Map<String, Object?>;
+    expect((shell['components']! as Map)['topBar'], 'strip');
+    expect(package.topBar.style, ShellTopBarStyle.line);
+  });
+
   test('radii are written before the user\'s roundness, which scales them', () {
     expect(package.radii.notification, 21);
     for (final tokens in [package, acceptanceTokens]) {

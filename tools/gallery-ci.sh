@@ -38,8 +38,13 @@ if [ "$(git -C "$fw" rev-parse HEAD 2>/dev/null)" != "$flutter_rev" ]; then
 fi
 git -C "$fw" tag -f "$flutter_version" >/dev/null
 
-newest=$(git ls-remote --tags --refs https://github.com/recompithecus/denial.git 'integration/*' \
-  | sed 's|.*refs/tags/||' | sort -V | tail -1)
+# The tag at the head of the fork's integration branch. A day can have
+# several tags and their names end in a hash, so names alone do not say
+# which is newest; they only decide when the branch has none.
+newest=$(git ls-remote https://github.com/recompithecus/denial.git refs/heads/integration 'refs/tags/integration/*' \
+  | awk '$2 == "refs/heads/integration" { head = $1; next }
+         { sub(/\^\{\}$/, "", $2); sub(/^refs\/tags\//, "", $2); tag[$1] = $2; if ($2 > last) last = $2 }
+         END { print (head in tag) ? tag[head] : last }')
 built=''
 log="$tmp/build.log"
 : > "$log"

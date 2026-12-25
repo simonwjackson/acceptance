@@ -23,6 +23,8 @@ here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/.." && pwd)
 work=${GALLERY_WORK:-$HOME/scratch/acceptance-gallery}
 out=${GALLERY_OUT:-$repo/sheet/flutter}
+mkdir -p "$(dirname "$out")"
+out="$(cd "$(dirname "$out")" && pwd)/$(basename "$out")"
 mkdir -p "$work/tmp"
 export TMPDIR="$work/tmp" FLUTTER_SUPPRESS_ANALYTICS=true CI=true
 [ -n "${GALLERY_FLUTTER:-}" ] || export PUB_CACHE=${PUB_CACHE:-$HOME/work/denial-075/pub-cache}

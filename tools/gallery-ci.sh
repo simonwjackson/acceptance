@@ -12,6 +12,8 @@
 # the rest of the site publishes either way.
 set -uo pipefail
 out=${1:?usage: gallery-ci.sh OUT}
+mkdir -p "$(dirname "$out")"
+out="$(cd "$(dirname "$out")" && pwd)/$(basename "$out")"
 repo=$(cd "$(dirname "$0")/.." && pwd)
 tmp=${RUNNER_TEMP:-/tmp}/gallery
 summary=${GITHUB_STEP_SUMMARY:-/dev/stderr}

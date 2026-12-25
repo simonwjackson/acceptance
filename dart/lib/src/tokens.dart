@@ -187,6 +187,9 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
     groupRowSpacing: 16.5,
     groupRows: 3,
     lockGroupRows: 1,
+    // R, the theme's notification radius, the same on screen in the
+    // shade, on the lock and on the banner, as the spec has it.
+    themeCorners: true,
   ),
   // Clearing without a cross, direction 1 "A word in it" of the closing
   // mock-up as Simon picked it (22 Dec 2026): "Clear" the last of a card's

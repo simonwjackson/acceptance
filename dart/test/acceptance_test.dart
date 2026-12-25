@@ -123,4 +123,14 @@ void main() {
     expect(folder.label?.fontSize, 14);
     expect(folder.label?.fontWeight, FontWeight.w400);
   });
+
+  test('the top bar is one strip, its dashboard under the time', () {
+    final bar = acceptanceTokens.topBar;
+    expect(bar.style, ShellTopBarStyle.line);
+    expect(bar.dashboardAtTime, isTrue);
+    final u = theme.space(ShellDensity.pointer);
+    expect([bar.item, bar.groupGap, bar.menuRow], [u.xl, u.l, 3 * u.unit]);
+    expect([bar.itemInset, bar.itemGap, bar.edgeInset], [u.sm, u.s, u.s]);
+    expect([bar.menuInset, bar.menuGap], [u.s, u.s]);
+  });
 }

@@ -27,14 +27,14 @@ on every push and daily.
 
 Both keep the id `design-language`, the one `appearance.theme` has named since the theme was
 built into the forks. The forks need their theme layer: recompithecus/denial
-`local/theme-layer` and recompithecus/nutus `local/look-theme-layer` with `local/file-chooser`
+`local/theme-layer` with `local/top-bar-line` and recompithecus/nutus `local/look-theme-layer` with `local/file-chooser`
 (the disc under a mark over a picture, `picture_mark`), or an integration build.
 
 Check it against checkouts of both forks (scratch copies: it writes into them):
 
 ```sh
 tools/check.sh ../denial ../nutus             # dart: analyze, format, test; rust: denial-look's tests
-tools/denial-goldens.sh ../denial [--update]  # home, lock and notifications with the fork's scenes
+tools/denial-goldens.sh ../denial [--update]  # home, lock, notifications and the top bar with the fork's scenes
 ```
 
 ### The README's pictures

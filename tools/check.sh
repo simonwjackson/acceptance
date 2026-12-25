@@ -24,7 +24,7 @@ dependency_overrides:
 EOF
 flutter pub get >/dev/null
 flutter analyze
-dart format --set-exit-if-changed --output=none lib test denial_test
+dart format --set-exit-if-changed --output=none lib test denial_test denial_top_bar_test
 flutter test
 
 echo "== rust (nutus $(git -C "$nutus" rev-parse --short HEAD 2>/dev/null || echo tree))"

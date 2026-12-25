@@ -43,6 +43,28 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
     cardFitsRoom: true,
     sampleBlend: Duration.zero,
   ),
+  // The desktop's top bar, direction A "One line" of the top bar mock-up as
+  // Simon picked it (25 Dec 2026): one opaque strip on the panel's colour,
+  // workspaces first and the time last, words and numbers without pills or
+  // graphs, and the accent only on Do Not Disturb and playing music. The
+  // dashboard opens under the time. Sizes are steps of the pointer unit (12):
+  // items 2u, groups 1.5u apart, a glyph u/2 from its words, menu rows 3u.
+  topBar: ShellTopBarTokens(
+    style: ShellTopBarStyle.line,
+    item: 24,
+    itemInset: 9,
+    itemGap: 6,
+    edgeInset: 6,
+    groupGap: 18,
+    glyph: 16,
+    trayIcon: 16,
+    songWidth: 240,
+    menuWidth: 240,
+    menuRow: 36,
+    menuInset: 6,
+    menuGap: 6,
+    dashboardAtTime: true,
+  ),
   radii: ShellRadiusScale(
     // R = the chip radius; everything floating or grouped takes it, and the
     // same surfaces for a pointer take half.

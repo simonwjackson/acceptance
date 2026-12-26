@@ -132,7 +132,6 @@ const ShellDesignTokens acceptanceTokens = ShellDesignTokens(
     faceScrim: 0.28,
     statusInFaceInk: true,
     notesOverrun: 88,
-    notesFade: 44,
     notesGroups: null,
   ),
   // Notifications, "B grouped" of the notifications mock-up as Simon picked

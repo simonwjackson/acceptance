@@ -255,9 +255,7 @@
             "Cantarell",
             "Noto Sans",
             "DejaVu Sans",
-            "Liberation Sans",
-            "Source Han Sans CN",
-            "Noto Sans CJK SC"
+            "Liberation Sans"
           ],
           "fontSize": 14,
           "fontWeight": 400,

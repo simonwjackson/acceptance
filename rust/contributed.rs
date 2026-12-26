@@ -126,7 +126,7 @@ pub const THEME: Theme = Theme {
         strong: 500.0,
     },
     space: Space {
-        gutter: UNIT.touch,
+        gutter: UNIT,
         edge: STEP.m,
         edge_tight: STEP.s,
         narrow: lp(400.0, 360.0),
@@ -203,6 +203,10 @@ pub const THEME: Theme = Theme {
     accent: AccentRule::Floor { ratio: 4.5 },
     accents: &ACCENTS,
     fonts: &["Adwaita Sans", "Inter", "Noto Sans", "DejaVu Sans"],
+    // Denial's own. What Acceptance changes in them, its package says
+    // (themes/design-language).
+    components: crate::theme::DENIAL.components,
+    parts: crate::theme::DENIAL.parts,
     // A picked file's check (and a video's play glyph) on a dark disc in
     // both appearances, so it reads on any picture: the dark canvas at the
     // dark ground's floor, deep enough to keep the check at 4.5:1 over a
@@ -231,7 +235,10 @@ mod tests {
         assert_eq!(look.palette.canvas, 0x14171D);
         assert_eq!(look.island_fill(), (0x22262D, 1.0));
         // R = 21 x roundness 1.2 in shell lp, R/2 for the pointer.
-        let touch = crate::theme::as_shell_length(look.group_radius(), APP_TEXT_RATIO);
+        let touch = crate::theme::as_shell_length(
+            look.group_radius_for(crate::Input::Touch),
+            APP_TEXT_RATIO,
+        );
         assert!((touch - 25.2).abs() < 1e-3, "{touch}");
         let pointer = crate::theme::as_shell_length(
             look.group_radius_for(crate::Input::Pointer),
